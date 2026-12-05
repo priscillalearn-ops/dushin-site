@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DH5dGmKzEkP/"
+image: "/images/works/dh5dgmkzekp.jpg"
 ---
 這一天
 可以告訴我

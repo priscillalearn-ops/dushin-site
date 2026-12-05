@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DUSdumcD8UA/"
+image: "/images/works/dusdumcd8ua.jpg"
 note: "一天能寫時就寫一點，一直到365天。\n15/365\n\n-"
 ---
 習慣了在縫隙裡生存

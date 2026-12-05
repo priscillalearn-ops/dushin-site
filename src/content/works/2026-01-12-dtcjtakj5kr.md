@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DTcJtAkj5Kr/"
+image: "/images/works/dtcjtakj5kr.jpg"
 note: "為了讓自己每天能寫些什麼，打算每天發一小極短篇。\n\n01/365"
 ---
 收到了一封喜帖

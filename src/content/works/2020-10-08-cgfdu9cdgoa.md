@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CGFDU9cDgOa/"
+image: "/images/works/cgfdu9cdgoa.jpg"
 ---
 那天是晴天。週五。
 我們相約來個自行車的旅遊。

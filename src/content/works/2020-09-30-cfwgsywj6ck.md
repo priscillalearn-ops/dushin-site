@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CFwgsYWj6cK/"
+image: "/images/works/cfwgsywj6ck.jpg"
 ---
 你已經全力以赴了。
 即使別人不知道，

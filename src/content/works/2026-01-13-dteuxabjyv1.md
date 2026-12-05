@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DTeUxabjyV1/"
+image: "/images/works/dteuxabjyv1.jpg"
 note: "每天讓自己寫些什麼，一直到第365天。\n\n02/365"
 ---
 不願闔上的眼

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CvAAtzEPbfZ/"
+image: "/images/works/cvaatzepbfz.jpg"
 note: "標記身旁的愛人、家人、友人，對他說聲我愛你吧！\n\n所有想說的，都融合在這一句了，我愛你，我愛你們。"
 ---
 …

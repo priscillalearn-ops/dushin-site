@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DTgnJXBkl0p/"
+image: "/images/works/dtgnjxbkl0p.jpg"
 note: "每天寫一點，一直到第365天。\n03/365"
 ---
 有著100分的實力

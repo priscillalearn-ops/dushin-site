@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DTnBTfOD-Km/"
+image: "/images/works/dtnbtfod_km.jpg"
 note: "-\n\n只想支持著，一直到那一天。\n卻發現一直以來也正被支持著。\n-\n\n每天寫一點，一直到第365天。\n05/365"
 ---
 我沒有多說

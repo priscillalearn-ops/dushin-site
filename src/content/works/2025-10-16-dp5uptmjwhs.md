@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DP5UptMjwhs/"
+image: "/images/works/dp5uptmjwhs.jpg"
 note: "關於夢想，關於生活，關於日常，關於愛人與被愛。\n哪裡是你所嚮往的前方？\n\n-"
 ---
 我很努力了

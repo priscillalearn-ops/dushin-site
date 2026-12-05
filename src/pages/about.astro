@@ -5,7 +5,9 @@ import site from '../data/site.json';
 ---
 <Base title="關於">
   <section class="wrap page">
+    <img class="av" src="/images/avatar.jpg" alt={`${site.author}的大頭貼`} />
     <h1>關於作者</h1>
+    <p class="motto">{site.motto}</p>
     <p>{site.about}</p>
     <p class="meta">Instagram：<a href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a></p>
     <Subscribe />
@@ -13,6 +15,7 @@ import site from '../data/site.json';
 </Base>
 <style>
   .page { max-width: 760px; padding-block: 64px 24px; display: flex; flex-direction: column; gap: 24px; }
-  h1 { margin: 0; font-size: 40px; font-weight: 900; }
+  h1 { margin: 0; font-size: 26px; font-weight: 600; letter-spacing: .3em; }
+  .av { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
   p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
 </style>

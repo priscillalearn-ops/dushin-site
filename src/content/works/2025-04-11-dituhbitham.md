@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DITuhBITHAm/"
+image: "/images/works/dituhbitham.jpg"
 ---
 我有很多樣子
 你全都知道

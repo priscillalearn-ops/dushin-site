@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CqPIsjsPOEB/"
+image: "/images/works/cqpisjspoeb.jpg"
 note: "會有人愛你系列\n\n如果身旁的人遲遲沒有看到你\n那就標記他讓他知道你在這裡\n如果看見了有人愛你\n那就標記他讓他知道我感謝你\n如果沒有任何理由\n那就標記他讓他知道我就喜歡標你"
 ---
 會有人愛你

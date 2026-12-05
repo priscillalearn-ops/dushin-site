@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: true
 instagram: "https://www.instagram.com/priscilla_learn_/p/CTcigXzPiAk/"
+image: "/images/works/ctcigxzpiak.jpg"
 ---
 其實我們都在努力著，拼湊自己，拼起回憶。
 

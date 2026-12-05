@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CZmIIQTPu6s/"
+image: "/images/works/czmiiqtpu6s.jpg"
 ---
 如果你願意跟我一起
 那會是我的榮幸

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DOFEZbgEnqj/"
+image: "/images/works/dofezbgenqj.jpg"
 ---
 於是我們
 就這樣度過了幾個日子

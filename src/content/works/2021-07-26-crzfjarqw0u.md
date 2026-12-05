@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CRzFjARqW0u/"
+image: "/images/works/crzfjarqw0u.jpg"
 ---
 降二級前夕，我想我們除了感謝前線的醫護人員、相關政府單位，也該好好感謝一下自己。
 謝謝自己配合著相關政策，謝謝自己的盡責，沒有讓彼此的歡愉釀成大禍。

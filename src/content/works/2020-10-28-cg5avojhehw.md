@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CG5avOjHehW/"
+image: "/images/works/cg5avojhehw.jpg"
 ---
 「你有去過賭場嗎？」董事長問
 「沒有。」此時的她心裡想著這是什麼陷阱題嗎？小心翼翼的翻開隱藏的牌卡。

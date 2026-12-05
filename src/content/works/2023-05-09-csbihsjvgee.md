@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CsBiHSJvGeE/"
+image: "/images/works/csbihsjvgee.jpg"
 note: "學會愛自己，好讓別人能好好來愛你。\n\n@一起學習愛的人\n\n而我@你們。🤍"
 ---
 你要我長大

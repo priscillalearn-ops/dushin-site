@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DLaVru8zxfr/"
+image: "/images/works/dlavru8zxfr.jpg"
 note: "獻給最近很辛苦的人類們。\n\n-"
 ---
 你走得有點累了

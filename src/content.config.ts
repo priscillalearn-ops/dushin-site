@@ -15,6 +15,7 @@ const works = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     note: z.string().optional(),
+    image: z.string().optional(),
     instagram: z.string().optional(),
   }),
 });

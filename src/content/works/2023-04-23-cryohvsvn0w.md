@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CrYohVsvN0w/"
+image: "/images/works/cryohvsvn0w.jpg"
 ---
 我很想你
 即使你不復在這裡

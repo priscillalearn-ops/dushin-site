@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CMgwSHNHxPt/"
+image: "/images/works/cmgwshnhxpt.jpg"
 ---
 原來，我並不討厭你。
 而是我接納不了我自己。

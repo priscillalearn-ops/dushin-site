@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C3KWAVhvura/"
+image: "/images/works/c3kwavhvura.jpg"
 note: "又是告白的時刻啦！\n\n標註那個他/她\n謝謝他/她的珍惜\n又或者\n跟他說\n你也這樣珍惜著他\n\n還是很害羞怎麼辦？\n先收藏起來！！\n等待時間成熟啦❤️\n\n啊說聲新年快樂也是可以啦！"
 ---
 生活的片刻或許就是這樣

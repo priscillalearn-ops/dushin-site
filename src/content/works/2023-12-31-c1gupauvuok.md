@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C1guPauvUOK/"
+image: "/images/works/c1gupauvuok.jpg"
 note: "2023的最後一天，不知道大家怎麼過？\n跟家人？跟朋友？跟另一半？還是一個人？\n不管是一群人還是一個人\n都讓總有一天成為今天吧！\n\n好好道歉\n好好原諒\n好好愛人\n好好被愛\n好好去相信\n也好好過生活\n\n原諒過去的自己\n也感謝過去一整年的自己\n\n讓今天就成為總有一天\n成為自己想成為的人\n也為此努力著。\n\n謝謝我的家人，\n謝謝我的朋友們，謝謝你，謝謝妳。\n認真感謝，未來也請多多指教。\n\n-\n標註那個感謝的人啦\n告訴他未來也請多多指教！"
 ---
 總有一天

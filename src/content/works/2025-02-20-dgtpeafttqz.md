@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DGTPeaFTtqZ/"
+image: "/images/works/dgtpeafttqz.jpg"
 note: "願年年月月，歲歲年年，一起享受著生命，熱愛著這世界，並待身旁的人，不薄且厚重溫柔。\n\n這是我想成為的人。\n\n-"
 ---
 我想成為那樣子的人

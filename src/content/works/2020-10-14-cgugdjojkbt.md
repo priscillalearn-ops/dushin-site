@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CGUgdJojkBt/"
+image: "/images/works/cgugdjojkbt.jpg"
 ---
 你執著地上的那片落葉
 卻錯過即將來的紛飛

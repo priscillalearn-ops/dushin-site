@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DDobwVqT4fZ/"
+image: "/images/works/ddobwvqt4fz.jpg"
 ---
 你說你從來沒想過
 原來孟母是最有智慧最勇敢的

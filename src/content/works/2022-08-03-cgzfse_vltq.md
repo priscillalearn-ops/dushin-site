@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CgzFse-vltq/"
+image: "/images/works/cgzfse_vltq.jpg"
 note: "或許人們都有說了再見\n卻在心底放不下的人\n是擔心 是不捨\n是遺憾 是回憶\n是愛恨情仇的糾葛\n\n說聲再見其實一點也不難\n但要在心裡真正跟一個人告別，卻比想像中的還要更難。\n\n或許\n我們也都有\n好想好想再相見的人。\n說了聲再見，\n就好想馬上就再次相見。\n\n今天的你\n又是哪一種再見呢？"
 ---
 關於告別。

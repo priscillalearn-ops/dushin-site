@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DTjfm9CDxiO/"
+image: "/images/works/dtjfm9cdxio.jpg"
 note: "每天寫一點，一直到第365天。\n\n04/365"
 ---
 牙膏不小心擠得太多

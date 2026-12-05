@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C2CzRGzPalJ/"
+image: "/images/works/c2czrgzpalj.jpg"
 note: "選舉日最開心的是發現在這塊土地上\n所承載的人們 是如此在乎著這塊土地\n即使立場會有不同 即使會爭吵\n但都用各自的方式愛著同塊土地與國家\n\n很多事還在懵懵懂懂不太懂\n那些關於長大 關於回家 關於愛\n關於生命 日子與生活\n我們都好好的\n好好的\n好不好？"
 ---
 好好的長大

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C-UNiFrPgvN/"
+image: "/images/works/c_unifrpgvn.jpg"
 ---
 你是光
 總是準確的

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DcuhaSBGZNm/"
+image: "/images/works/dcuhasbgznm.jpg"
 ---
 我把你名字旁邊的符號拿掉了
 想退回一個

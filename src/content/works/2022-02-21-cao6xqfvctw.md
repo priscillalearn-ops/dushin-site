@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CaO6XqfvctW/"
+image: "/images/works/cao6xqfvctw.jpg"
 ---
 今天不是什麼特別的日子
 不是什麼紀念日

@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CFZQ-sAncAY/"
+image: "/images/works/cfzq_sancay.jpg"
 ---
 我有個朋友，
 我稱她為活在都市裡的鄉巴佬。這一篇獻給她。

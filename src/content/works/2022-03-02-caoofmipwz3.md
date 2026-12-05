@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CaoOFMiPwZ3/"
+image: "/images/works/caoofmipwz3.jpg"
 ---
 ：你那邊有停電嗎？
 ：騎車要注意安全喔

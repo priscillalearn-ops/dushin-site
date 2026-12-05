@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CFrMNMRHE7w/"
+image: "/images/works/cfrmnmrhe7w.jpg"
 ---
 今天要跟大家分享一個膽小鬼朋友的故事。
 她是膽小鬼，她什麼都害怕。

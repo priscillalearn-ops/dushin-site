@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CGj8SVNDGFS/"
+image: "/images/works/cgj8svndgfs.jpg"
 ---
 男孩知道女孩被校草分手了。
 這是他們分手的第9次，也是最後一次。

@@ -60,6 +60,9 @@ content:
         label: 草稿（勾選就不會公開）
         type: boolean
         default: false
+      - name: image
+        label: 圖片
+        type: image
       - name: note
         label: 後記（可不填）
         type: text
@@ -77,6 +80,7 @@ content:
     fields:
       - { name: name, label: 刊名, type: string }
       - { name: tagline, label: 副標, type: string }
+      - { name: motto, label: 首頁標語, type: string }
       - { name: issue, label: 期數文字, type: string }
       - { name: author, label: 作者名, type: string }
       - { name: about, label: 自我介紹, type: text }

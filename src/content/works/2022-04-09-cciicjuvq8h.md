@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CcIiCJuvq8H/"
+image: "/images/works/cciicjuvq8h.jpg"
 note: "呼個吸伸口氣\n告訴自己\n你還有愛人的能力\n\n（被愛也是）\n\n@ 任何想標記的人\n（想不到就標記我吧><)"
 ---
 我還是一樣愛你

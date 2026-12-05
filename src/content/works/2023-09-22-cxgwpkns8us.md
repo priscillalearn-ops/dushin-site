@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CxgwPKNS8uS/"
+image: "/images/works/cxgwpkns8us.jpg"
 note: "@標記身旁的人\n告訴他你需要他的陪伴\n最簡單的那種\n\n@標記身旁的人\n告訴他\n有你的陪伴\n你會陪著他\n一直到他變好或真的無法變好\n讓他知道  不管如何\n他有你 有你在\n\n-"
 ---
 陪陪我好嗎

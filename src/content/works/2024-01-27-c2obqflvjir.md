@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C2oBQflvJiR/"
+image: "/images/works/c2obqflvjir.jpg"
 note: "寫了這篇在自己很難過的時候\n知道他人的辛苦 想接住對方也想自己被接住\n梳理自己 學習接住自己擁抱自己\n\n那深愛你的 陪著你的\n不管是朋友還是家人 或者是愛人\n不是每一次都能接住你\n但他愛你 他也有可能正在墜落\n好不好 大家互相一下\n學習接住自己 接住彼此\n\n感性時間：（讓人看到你的決心啊）\n標註那個他/她\n謝謝他/她的陪伴與相信\n又或者 跟他說\n你願意學習接住他（也接住自己）\n\n還是很害羞怎麼辦？\n先收藏起來！！\n等待時間成熟啦❤️"
 ---
 你曾聽人說

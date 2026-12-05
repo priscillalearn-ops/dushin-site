@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CToW9IyPhSH/"
+image: "/images/works/ctow9iyphsh.jpg"
 ---
 縱使日子艱難，仍有些人能使你開懷大笑不再困難。
 

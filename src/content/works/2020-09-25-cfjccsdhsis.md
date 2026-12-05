@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CFjccsdHSis/"
+image: "/images/works/cfjccsdhsis.jpg"
 ---
 其實，你並不需要我。
 你需要的是自己，

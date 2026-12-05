@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DUAQa9njyPl/"
+image: "/images/works/duaqa9njypl.jpg"
 note: "每天寫一點，一直到第365天\n13/365\n\n-"
 ---
 我穿上

@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CNwoTQznXZ6/"
+image: "/images/works/cnwotqznxz6.jpg"
 ---
 我發現在這個世界裡
 我需要你 也需要我自己

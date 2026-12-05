@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CvztC8QvvtL/"
+image: "/images/works/cvztc8qvvtl.jpg"
 note: "標記身旁的人，讓他知道他有你。\n我要@你們大家！你們有我，也謝謝讓我有你們。"
 ---
 聽說你受傷了

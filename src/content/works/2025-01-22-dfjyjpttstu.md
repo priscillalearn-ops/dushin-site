@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DFJyJPtTstu/"
+image: "/images/works/dfjyjpttstu.jpg"
 ---
 可以辛苦，真的是一種幸福。
 

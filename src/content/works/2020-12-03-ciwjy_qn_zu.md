@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CIWJY_Qn_Zu/"
+image: "/images/works/ciwjy_qn_zu.jpg"
 ---
 「是星空欸！」女孩驚奇的喊著。
 「是星空欸！原來原來！有星空欸」

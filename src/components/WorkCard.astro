@@ -1,17 +1,19 @@
 ---
 import { categories } from '../data/categories';
 import { fmtDate } from '../lib/works';
-const { work } = Astro.props;
+const { work, showImage = true } = Astro.props;
 const c = categories[work.data.category as keyof typeof categories];
+const href = `/works/${work.id}/`;
 ---
 <article class="card">
-  <span class="kicker">{c.label} ・ {fmtDate(work.data.date)}</span>
-  <h3><a href={`/works/${work.id}/`}>{work.data.title}</a></h3>
+  {showImage && work.data.image && <a href={href} tabindex="-1" aria-hidden="true"><img class="thumb" src={work.data.image} alt="" loading="lazy" /></a>}
+  <span class="kicker">{c.label}　{fmtDate(work.data.date)}</span>
+  <h3><a href={href}>{work.data.title}</a></h3>
   {work.data.excerpt && <p>{work.data.excerpt}</p>}
-  <a class="meta" href={`/works/${work.id}/`}>繼續閱讀 →</a>
 </article>
 <style>
-  .card { padding: 32px 28px 32px 0; border-bottom: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; }
-  h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.4; }
-  p { margin: 0; font-size: 16px; line-height: 1.9; color: var(--ink-2); }
+  .card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .thumb { margin-bottom: 6px; }
+  h3 { margin: 0; font-size: 19px; font-weight: 600; line-height: 1.5; letter-spacing: .05em; }
+  p { margin: 0; font-size: 14px; line-height: 1.9; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 </style>

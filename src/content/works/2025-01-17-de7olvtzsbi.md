@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DE7OlvtzSbI/"
+image: "/images/works/de7olvtzsbi.jpg"
 ---
 他是你的全心
 傷了他你鐵定會傷心

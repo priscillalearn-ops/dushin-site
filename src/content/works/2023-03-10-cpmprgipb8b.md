@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CpmprgIPb8B/"
+image: "/images/works/cpmprgipb8b.jpg"
 note: "吃蔬菜水果還是很重要的喔！！\n\n願我們都能更勇敢。\n學習愛人與愛自己。\n一切都會好好的，\n放心，總有人能讀懂你的心。\n那個人可以是別人，也要是自己。"
 ---
 如果我能坦誠心意

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C7YYYezvdIt/"
+image: "/images/works/c7yyyezvdit.jpg"
 note: "獻給青島運動\n獻給那些像我一樣現在才知道為何需要走上街頭\n獻給那些跟我一樣\n很晚清醒 很晚開始努力\n卻立志用盡全力\n全心全意\n愛著所愛的人 以及所處的土地\n\n台灣加油\n我們也都要加油\n成為想成為的自己\n用我們各自的方式\n走上街頭也好\n網路聲援也罷\n\n讓我們所處之地\n真的成為我們想要的樣子\n讓我們想成為的自己\n真的成為我們想要的樣子\n\n別人為我們的努力我們學著珍惜與感謝\n然後，我們也一同努力吧！\n\n關於自己，我們都不要事不關己。\n\nPsalm 119:105\nYour word is a lamp for my feet, a light on my path.\n\n台灣的路上有光，自己的路上有光，我們的路上有光。\n路上有光，跟著光走，成為光，我們就是彼此的光。"
 ---
 因為總有光的指引，所以無論在何處的我們，都在路上了。

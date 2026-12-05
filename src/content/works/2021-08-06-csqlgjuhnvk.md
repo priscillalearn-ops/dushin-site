@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CSQlgJUHNVk/"
+image: "/images/works/csqlgjuhnvk.jpg"
 ---
 傷害並不會使我們失去愛的能力，恐懼才會。
 

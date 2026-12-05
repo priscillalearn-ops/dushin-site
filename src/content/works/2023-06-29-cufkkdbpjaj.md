@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CuFKkdbPJaJ/"
+image: "/images/works/cufkkdbpjaj.jpg"
 note: "愛與被愛總是功課。\n\n如果可以，我們一起勇敢愛，相信愛。\n如果可以，我們也一起學習讓別人感受到被愛好不好。\n\n（適用於各式的愛：親情、愛情、友情...）\n\n標註那個他/她\n謝謝他/她的愛\n又或者跟他說\n你願意成為那一個人\n\n（by每次被標記或傳送都很開心的人）"
 ---
 是你告訴我

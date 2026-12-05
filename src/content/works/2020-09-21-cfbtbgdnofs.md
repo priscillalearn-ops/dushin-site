@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CFbTbGDnOFS/"
+image: "/images/works/cfbtbgdnofs.jpg"
 ---
 你我都不是故意受傷，
 擊敗人滿街跑，總會有被撞到的時候。

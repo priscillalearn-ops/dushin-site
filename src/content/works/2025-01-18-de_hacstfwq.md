@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DE_hacsTfWq/"
+image: "/images/works/de_hacstfwq.jpg"
 ---
 那些不重要的話
 曾經用歲月拍下

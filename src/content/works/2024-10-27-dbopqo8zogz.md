@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DBoPQo8zoGz/"
+image: "/images/works/dbopqo8zogz.jpg"
 note: "這是關於最近發生的事的心情與心得，不管是公眾人物還是現在的時事，或發生在周遭的事，我想，愛，希望，和平，良善，我們都要帶在身上。\n\n好好被愛，好好去愛，好好相愛。\n\n愛讓我們成為一個逐漸像樣的人。"
 ---
 陽光比想像的快曬進來

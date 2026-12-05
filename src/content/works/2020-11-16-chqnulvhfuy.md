@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CHqNuLVHFUy/"
+image: "/images/works/chqnulvhfuy.jpg"
 ---
 「我為他們付出了那麼多，卻好像只是個工具」
 「對這些人的付出，根本得不到回報」

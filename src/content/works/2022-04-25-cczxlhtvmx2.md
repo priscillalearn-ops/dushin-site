@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CczXLHTvMx2/"
+image: "/images/works/cczxlhtvmx2.jpg"
 ---
 我們來自不同的地方
 但其實我們都一樣

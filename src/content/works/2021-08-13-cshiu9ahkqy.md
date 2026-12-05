@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CShIu9ahkqY/"
+image: "/images/works/cshiu9ahkqy.jpg"
 ---
 承認吧，我們都會受傷。
 

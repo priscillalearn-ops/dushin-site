@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DLsVoRqTTOn/"
+image: "/images/works/dlsvorqtton.jpg"
 note: "標註那個他/她\n跟他說\n你想怎麼度過最後的時光（如果有，沒有更好）\n（趁機說）（或偷偷跟我說）\n\n還是我們什麼都不做。\n\n/"
 ---
 聽說

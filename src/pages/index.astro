@@ -11,52 +11,59 @@ const works = await getWorks();
 const cover = works.find((w) => w.data.featured) ?? works[0];
 const latest = works.filter((w) => w !== cover).slice(0, 6);
 const coverLines = cover ? (cover.body ?? '').trim().split('\n').filter(Boolean).slice(0, 4) : [];
+const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filter((w) => w.data.category === k).length }));
 ---
 <Base>
+  <section class="wrap intro">
+    <p class="motto">{site.motto}</p>
+    <p class="meta">{counts.map((c) => `${c.label} ${c.n}`).join('　・　')}</p>
+  </section>
+
   {cover && (
     <section class="wrap cover">
       <a class="cover-art" href={`/works/${cover.id}/`} aria-label={`閱讀〈${cover.data.title}〉`}>
-        <div class="vertical lines">{coverLines.map((l, i) => <p class={i === coverLines.length - 1 ? 'hl' : ''}>{l}</p>)}</div>
+        {cover.data.image
+          ? <img src={cover.data.image} alt="" />
+          : <div class="vertical lines">{coverLines.map((l) => <p>{l}</p>)}</div>}
       </a>
       <div class="cover-text">
-        <span class="kicker">本期封面 ・ {categories[cover.data.category].label}</span>
+        <span class="kicker">本期選讀　{categories[cover.data.category].label}</span>
         <h2>{cover.data.title}</h2>
-        {cover.data.excerpt && <p>{cover.data.excerpt}</p>}
+        {cover.data.excerpt && <p class="cexcerpt">{cover.data.excerpt}</p>}
         <a class="btn" href={`/works/${cover.id}/`}>閱讀全文</a>
       </div>
     </section>
   )}
 
   <section class="wrap block">
-    <div class="section-head"><h2>最新作品</h2><span class="meta">{Object.values(categories).map((c) => c.label).join(' ・ ')}</span></div>
-    <div class="works">{latest.map((w) => <WorkCard work={w} />)}</div>
+    <div class="section-head"><h2>最新</h2><a class="meta" href="/poems/">全部作品 →</a></div>
+    <div class="grid">{latest.map((w) => <WorkCard work={w} />)}</div>
   </section>
 
-  <section class="book-band">
-    <div class="wrap book">
-      <a href="/book/" class="book-cover" aria-label="詩集介紹">
-        <span class="latin">Poetry Collection</span>
-        <span class="vertical btitle">{book.title}</span>
-        <span>{site.author} 著</span>
-      </a>
-      <div class="book-text">
-        <span class="kicker">{book.subtitle} ・ {book.status}</span>
-        <h2>{book.headline}</h2>
-        <p>{book.description}</p>
-        <div class="actions">
-          <a class="btn btn-dark" href="/book/">預購 NT${book.price}</a>
-          <a class="link" href="/book/#preview">試讀</a>
-        </div>
+  <section class="wrap book">
+    <a href="/book/" class="book-cover" aria-label="詩集介紹">
+      <span class="latin small">Poetry Collection</span>
+      <span class="vertical btitle">{book.title}</span>
+      <span class="small">{site.author}</span>
+    </a>
+    <div class="book-text">
+      <span class="kicker">{book.subtitle}　{book.status}</span>
+      <h2>{book.headline}</h2>
+      <p>{book.description}</p>
+      <div class="actions">
+        <a class="btn btn-dark" href="/book/">預購 NT${book.price}</a>
+        <a class="meta" href="/book/#preview">試讀 →</a>
       </div>
     </div>
   </section>
 
   <section class="wrap block">
-    <div class="section-head"><h2>商店</h2><a class="meta" href="/shop/">查看全部周邊 →</a></div>
+    <div class="section-head"><h2>商店</h2><a class="meta" href="/shop/">全部周邊 →</a></div>
     <ProductGrid limit={4} />
   </section>
 
   <section class="wrap about">
+    <img src="/images/avatar.jpg" alt={`${site.author}的大頭貼`} class="about-avatar" />
     <div class="about-text">
       <h2>關於作者</h2>
       <p>{site.about}</p>
@@ -66,32 +73,32 @@ const coverLines = cover ? (cover.body ?? '').trim().split('\n').filter(Boolean)
   </section>
 </Base>
 <style>
-  .cover { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 56px; }
-  .cover-art { flex: 1 1 420px; min-height: 460px; background: var(--ink); color: var(--paper); padding: 48px; display: flex; justify-content: center; align-items: center; }
-  .cover-art:hover { color: var(--paper); }
-  .lines { font-size: 26px; line-height: 2.2; letter-spacing: .2em; max-height: 380px; }
-  .lines p { margin: 0; }
-  .lines .hl { color: #E0A396; }
-  .cover-text { flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 20px; align-items: flex-start; }
-  .cover-text h2 { margin: 0; font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; line-height: 1.25; }
-  .cover-text p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
-  .block { padding-block: 24px 64px; }
-  .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-  .book-band { background: var(--paper-2); }
-  .book { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
-  .book-cover { flex: 0 1 300px; aspect-ratio: 3 / 4; background: var(--paper); border: 1px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 32px; margin: 0 auto; }
-  .latin { font-family: var(--latin); font-style: italic; color: var(--muted); }
-  .btitle { font-size: 40px; font-weight: 900; letter-spacing: .3em; align-self: flex-end; }
-  .book-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
-  .book-text h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.3; }
-  .book-text p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
-  .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .link { border-bottom: 1px solid var(--ink); padding: 4px 0; }
-  .about { padding-block: 64px 0; position: relative; display: flex; flex-wrap: wrap; gap: 56px; }
-  .about::before { content: ''; position: absolute; top: 0; left: 32px; right: 32px; border-top: 2px solid var(--ink); }
-  @media (max-width: 600px) { .about::before { left: 20px; right: 20px; } }
-  .about-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
-  .about-text h2 { margin: 0; font-size: 28px; font-weight: 900; }
-  .about-text p { margin: 0; font-size: 17px; line-height: 2; color: var(--ink-2); }
-  .about-form { flex: 1 1 360px; }
+  .intro { text-align: center; padding-block: 56px 8px; display: flex; flex-direction: column; gap: 14px; }
+  @media (max-width: 600px) { .motto { font-size: 16px; letter-spacing: .15em; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
+  .motto { margin: 0; font-size: 20px; letter-spacing: .25em; line-height: 2; color: var(--ink-2); }
+  .cover { display: flex; flex-wrap: wrap; gap: 64px; padding-block: 56px 72px; align-items: center; }
+  .cover-art { flex: 1 1 400px; max-width: 520px; background: var(--paper-2); }
+  .cover-art img { width: 100%; height: auto; }
+  .lines { font-size: 22px; line-height: 2.2; letter-spacing: .2em; padding: 56px; height: 460px; margin: 0 auto; }
+  .lines p, .excerpt p { margin: 0; }
+  .cover-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+  .cover-text h2 { margin: 0; font-size: clamp(28px, 3.2vw, 38px); font-weight: 600; letter-spacing: .12em; line-height: 1.4; }
+  .cexcerpt { margin: 0; font-size: 15px; line-height: 2.1; letter-spacing: .08em; color: var(--muted); }
+  .cover-art img { border: 1px solid var(--rule); }
+  .block { padding-block: 40px 72px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 48px 40px; margin-top: 36px; }
+  .book { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-block: 72px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .book-cover { flex: 0 1 260px; aspect-ratio: 3 / 4; background: #fff; border: 1px solid var(--rule); display: flex; flex-direction: column; justify-content: space-between; padding: 28px; margin: 0 auto; box-shadow: 0 18px 40px -24px rgba(42,40,38,.35); }
+  .small { font-size: 13px; color: var(--muted); }
+  .btitle { font-size: 30px; font-weight: 600; letter-spacing: .4em; align-self: flex-end; }
+  .book-text { flex: 1 1 380px; display: flex; flex-direction: column; gap: 20px; }
+  .book-text h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); font-weight: 600; line-height: 1.6; letter-spacing: .08em; }
+  .book-text p { margin: 0; font-size: 16px; line-height: 2; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+  .about { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-block: 72px 0; border-top: 1px solid var(--rule); }
+  .about-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+  .about-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
+  .about-text h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .3em; }
+  .about-text p { margin: 0; font-size: 15px; line-height: 2.1; color: var(--ink-2); }
+  .about-form { flex: 1 1 300px; }
 </style>

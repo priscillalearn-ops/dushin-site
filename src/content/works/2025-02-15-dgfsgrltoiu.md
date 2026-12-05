@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DGFsGrLToIU/"
+image: "/images/works/dgfsgrltoiu.jpg"
 ---
 很多時候巨大的傷痛是不會消失的，如果要等到消失才能重新振作，那或許等不到那一天。
 

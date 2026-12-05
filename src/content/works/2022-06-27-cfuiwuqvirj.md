@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CfUIwUQvirj/"
+image: "/images/works/cfuiwuqvirj.jpg"
 note: "有我在這裡\n陪你一起淋雨\n\n標記身旁一起淋（玩）雨（水）的好夥伴！\n\n告訴他有你在\n或謝謝他還在"
 ---
 要怎麼讓你知道

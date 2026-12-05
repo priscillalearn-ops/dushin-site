@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DAtDecizcEd/"
+image: "/images/works/datdecizced.jpg"
 ---
 其實天天都想妳
 只是那天才有勇氣

@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DXTyT5KiayX/"
+image: "/images/works/dxtyt5kiayx.jpg"
 note: "題外話，我好喜歡鈕扣。"
 ---
 我想找回自己

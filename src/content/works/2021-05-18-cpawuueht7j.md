@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CPAWUUeHt7j/"
+image: "/images/works/cpawuueht7j.jpg"
 ---
 世界不安定時，更要安定自己。
 

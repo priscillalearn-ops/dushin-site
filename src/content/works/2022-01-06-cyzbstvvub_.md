@@ -9,6 +9,7 @@ inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CYZBsTVvub_/"
+image: "/images/works/cyzbstvvub_.jpg"
 ---
 總有些時候，
 我只能自己抱著自己，

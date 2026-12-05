@@ -9,6 +9,7 @@ inBook: true
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DHKriC7TxAk/"
+image: "/images/works/dhkric7txak.jpg"
 note: "情人節快樂大家～\n是不是很貼心的又幫大家準備好可以傳給喜歡的人的告白文章啦！（快說我貼心）\n\n好啦～\n標記那個他/她（或標記我）\n告訴他\n你正在想他\n謝謝因著想念他而帶來的力量\n\n把握每一個能示愛的時候，不管友情愛情親情都是。"
 ---
 我想記得

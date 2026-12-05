@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import site from '../data/site.json';
 import { categories } from '../data/categories';
-interface Props { title?: string; description?: string }
-const { title, description = site.tagline } = Astro.props;
+interface Props { title?: string; description?: string; image?: string }
+const { title, description = site.tagline, image } = Astro.props;
 const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.tagline}`;
 const nav = [
   ...Object.values(categories).map((c) => ({ href: `/${c.slug}/`, label: c.label })),
@@ -12,6 +12,7 @@ const nav = [
   { href: '/about/', label: '關於' },
 ];
 const path = Astro.url.pathname;
+const ogImage = new URL(image || '/images/avatar.jpg', Astro.site).href;
 ---
 <!doctype html>
 <html lang="zh-Hant-TW">
@@ -22,47 +23,39 @@ const path = Astro.url.pathname;
   <meta name="description" content={description} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta property="og:image" content={ogImage} />
+  <link rel="icon" href="/images/avatar.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;900&family=Noto+Sans+TC:wght@400;500&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@400&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
 </head>
 <body>
   <header class="wrap masthead">
-    <div class="topbar">
-      <span>{site.issue}</span>
-      <span class="toplinks">
-        <a href={site.instagram} target="_blank" rel="noopener">Instagram</a>
-        <a href="/#subscribe">訂閱電子報</a>
-      </span>
-    </div>
-    <div class="logo">
-      <a href="/" aria-label={`${site.name} 首頁`}><span class="name">{site.name}</span></a>
-      <div class="tagline">{site.tagline}</div>
-    </div>
+    <a href="/" class="brand" aria-label={`${site.name} 首頁`}>
+      <img src="/images/avatar.jpg" alt="" width="52" height="52" class="avatar" />
+      <span class="name">{site.name}</span>
+    </a>
+    <div class="tagline latin">{site.tagline}</div>
     <nav aria-label="主選單">
       {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
     </nav>
   </header>
   <main><slot /></main>
-  <footer>
-    <div class="wrap foot">
-      <span>© {new Date().getFullYear()} {site.name} ・ 所有文字版權歸作者所有</span>
-      <a href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a>
-    </div>
+  <footer class="wrap foot">
+    <span>© {new Date().getFullYear()} {site.name}　所有文字版權歸作者所有</span>
+    <a href={site.instagram} target="_blank" rel="noopener">Instagram {site.instagramHandle}</a>
   </footer>
 </body>
 </html>
 <style>
-  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 28px; font-family: var(--sans); font-size: 13px; letter-spacing: .12em; color: var(--muted); }
-  .toplinks { display: flex; gap: 20px; }
-  .logo { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); margin-top: 16px; padding: 28px 0 20px; text-align: center; }
-  .name { font-size: clamp(56px, 11vw, 148px); font-weight: 900; letter-spacing: .25em; line-height: 1; margin-right: -.25em; }
-  .tagline { margin-top: 12px; font-family: var(--latin); font-style: italic; font-size: 20px; color: var(--muted); }
-  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 36px; padding: 16px 0; border-bottom: 1px solid var(--ink); font-size: 17px; }
-  nav a { padding: 6px 0; }
-  @media (max-width: 600px) { nav { gap: 4px 20px; font-size: 16px; } }
-  nav a[aria-current='page'] { color: var(--seal); border-bottom: 1px solid var(--seal); }
-  footer { background: var(--ink); color: var(--rule); font-family: var(--sans); font-size: 13px; margin-top: 64px; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; }
+  .masthead { padding-top: 48px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .brand { display: inline-flex; align-items: center; gap: 16px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+  .name { font-size: 34px; font-weight: 600; letter-spacing: .5em; margin-right: -.5em; }
+  .tagline { font-size: 17px; color: var(--muted); }
+  nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 40px; margin-top: 18px; padding: 16px 0; width: 100%; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 15px; letter-spacing: .3em; }
+  nav a { padding: 4px 0; }
+  nav a[aria-current='page'] { color: var(--accent); }
+  @media (max-width: 600px) { nav { gap: 4px 22px; letter-spacing: .15em; } .name { font-size: 28px; } }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 96px; padding-block: 32px 48px; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 12px; letter-spacing: .08em; color: var(--muted); }
 </style>
