@@ -9,7 +9,6 @@ const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.tag
 const nav = [
   ...Object.values(categories).map((c) => ({ href: `/${c.slug}/`, label: c.label })),
   { href: '/play/', label: '遊樂場' },
-  { href: '/stories/', label: '投稿' },
   { href: '/book/', label: '詩集' },
   { href: '/shop/', label: '商店' },
   { href: '/about/', label: '關於' },
