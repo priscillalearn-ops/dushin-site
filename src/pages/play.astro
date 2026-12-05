@@ -1,0 +1,227 @@
+---
+import Base from '../layouts/Base.astro';
+import { getWorks } from '../lib/works';
+import site from '../data/site.json';
+
+// 從詩作整理題庫（在建置時產生，不用後台另外維護）
+const unesc = (l: string) => l.replace(/^\\/, '').replace(/&lt;/g, '<').trim();
+const poems = (await getWorks()).filter((w) => w.data.category === 'poem');
+const lines: { t: string; n?: string; id: string; title: string }[] = [];
+const tiles: string[] = [];
+for (const w of poems) {
+  const ls = (w.body ?? '').split('\n').map(unesc);
+  ls.forEach((l, i) => {
+    if (l.length >= 5 && l.length <= 18 && !/^[（(].*[)）]$/.test(l)) {
+      const nxt = ls[i + 1];
+      lines.push({ t: l, n: nxt && nxt.length >= 3 && nxt.length <= 18 ? nxt : undefined, id: w.id, title: w.data.title });
+    }
+    for (const p of l.split(/[\s　，、。！？；：「」『』《》（）()…⋯]+/)) if (p.length >= 2 && p.length <= 7) tiles.push(p);
+  });
+}
+const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: site.name };
+---
+<Base title="詩的遊樂場" description="抽一句心籤、猜猜被挖掉的字、用詩句碎片拼一首自己的詩。">
+  <section class="wrap play">
+    <header class="ph">
+      <span class="kicker">PLAY</span>
+      <h1>詩的遊樂場</h1>
+      <p class="meta">所有句子都來自{site.name}的 {poems.length} 首詩</p>
+    </header>
+
+    <div class="tabs" role="tablist" aria-label="選擇遊戲">
+      <button role="tab" aria-selected="true" aria-controls="g-draw" id="t-draw" data-tab="draw">抽一句心籤</button>
+      <button role="tab" aria-selected="false" aria-controls="g-fill" id="t-fill" data-tab="fill">詩句填空</button>
+      <button role="tab" aria-selected="false" aria-controls="g-make" id="t-make" data-tab="make">拼一首詩</button>
+    </div>
+
+    <!-- 抽心籤 -->
+    <section class="game" id="g-draw" role="tabpanel" aria-labelledby="t-draw">
+      <p class="hint">深呼吸，想著一件心事，然後抽一支籤。</p>
+      <div class="slip" id="slip" aria-live="polite">
+        <span class="no" id="slip-no">讀心籤</span>
+        <div class="vertical slip-text" id="slip-text"><p>放心</p><p>總有個人能讀懂你的心</p></div>
+        <a class="meta from" id="slip-from" href="/poems/" hidden></a>
+      </div>
+      <div class="row">
+        <button class="btn btn-dark" id="draw">抽一支</button>
+        <button class="btn" id="draw-save" disabled>存成圖片</button>
+      </div>
+    </section>
+
+    <!-- 填空 -->
+    <section class="game" id="g-fill" role="tabpanel" aria-labelledby="t-fill" hidden>
+      <p class="hint">每題挖掉兩個字，選出原本的那兩個字。一局十題。</p>
+      <p class="meta" id="fill-progress"></p>
+      <p class="q" id="fill-q" aria-live="polite"></p>
+      <div class="opts" id="fill-opts"></div>
+      <p class="meta" id="fill-msg" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn" id="fill-next" hidden>下一題</button>
+        <button class="btn btn-dark" id="fill-restart" hidden>再玩一局</button>
+      </div>
+    </section>
+
+    <!-- 拼詩 -->
+    <section class="game" id="g-make" role="tabpanel" aria-labelledby="t-make" hidden>
+      <p class="hint">點選下面的詞語，把它們排成你自己的詩。</p>
+      <div class="poembox" id="mine" aria-live="polite"><p class="placeholder">你的詩會出現在這裡</p></div>
+      <div class="row small">
+        <button class="btn" id="make-br">換行</button>
+        <button class="btn" id="make-undo">退一步</button>
+        <button class="btn" id="make-clear">清空</button>
+        <button class="btn" id="make-shuffle">換一批詞</button>
+        <button class="btn btn-dark" id="make-save">存成圖片</button>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+  </section>
+
+  <script is:inline define:vars={{ data }}>
+    const $ = (id) => document.getElementById(id);
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+    const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const nums = '〇一二三四五六七八九';
+    const cn = (n) => String(n).split('').map((d) => nums[+d]).join('');
+
+    // 分頁
+    document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+      document.querySelectorAll('.game').forEach((g) => (g.hidden = g.id !== 'g-' + b.dataset.tab));
+      if (b.dataset.tab === 'fill' && !fill.started) fill.start();
+    }));
+
+    // 存圖
+    async function saveImage(lines, { vertical = false, caption = '', file = 'dushin.png' } = {}) {
+      await document.fonts.ready;
+      const W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H;
+      const x = c.getContext('2d');
+      x.fillStyle = '#FAF8F4'; x.fillRect(0, 0, W, H);
+      x.strokeStyle = '#E2DDD4'; x.lineWidth = 2; x.strokeRect(60, 60, W - 120, H - 120);
+      x.fillStyle = '#2A2826';
+      const size = 48; x.font = `400 ${size}px "Noto Serif TC", serif`; x.textBaseline = 'middle'; x.textAlign = 'center';
+      if (vertical) {
+        const gap = size * 1.9, total = (lines.length - 1) * gap;
+        lines.forEach((l, i) => {
+          const cx = W / 2 + total / 2 - i * gap, chars = [...l], top = H / 2 - (chars.length * size * 1.15) / 2;
+          chars.forEach((ch, k) => x.fillText(ch, cx, top + k * size * 1.15 + size / 2));
+        });
+      } else {
+        const lh = size * 1.9, top = H / 2 - ((lines.length - 1) * lh) / 2;
+        lines.forEach((l, i) => x.fillText(l, W / 2, top + i * lh));
+      }
+      x.fillStyle = '#6F6A63'; x.font = `400 26px "Noto Serif TC", serif`;
+      x.fillText(caption, W / 2, H - 130);
+      x.font = `italic 400 26px "Cormorant Garamond", serif`;
+      x.fillText(location.host, W / 2, H - 90);
+      const a = document.createElement('a'); a.download = file; a.href = c.toDataURL('image/png'); a.click();
+    }
+
+    // 1. 抽心籤
+    let current = null;
+    $('draw').addEventListener('click', () => {
+      const slip = $('slip'); slip.classList.remove('flip'); void slip.offsetWidth; slip.classList.add('flip');
+      current = pick(data.lines);
+      const ls = [current.t, current.n].filter(Boolean);
+      $('slip-no').textContent = '第' + cn(Math.floor(Math.random() * 99) + 1) + '籤';
+      $('slip-text').replaceChildren(...ls.map((l) => Object.assign(document.createElement('p'), { textContent: l })));
+      const f = $('slip-from'); f.hidden = false; f.href = '/works/' + current.id + '/'; f.textContent = '出自〈' + current.title + '〉→';
+      $('draw-save').disabled = false;
+    });
+    $('draw-save').addEventListener('click', () => current && saveImage([current.t, current.n].filter(Boolean), { vertical: true, caption: `${$('slip-no').textContent}　出自〈${current.title}〉`, file: 'dushin-xinqian.png' }));
+
+    // 2. 填空
+    const PUNCT = /[\s　，、。！？；：「」『』《》（）()…⋯—\-]/;
+    const fill = {
+      started: false, i: 0, score: 0, qs: [],
+      start() {
+        this.started = true; this.i = 0; this.score = 0;
+        const ok = data.lines.filter((l) => l.t.length >= 6 && !PUNCT.test(l.t));
+        this.qs = shuffle(ok).slice(0, 10);
+        $('fill-restart').hidden = true; this.show();
+      },
+      show() {
+        const q = this.qs[this.i], t = q.t, pos = 1 + Math.floor(Math.random() * (t.length - 3));
+        q.ans = t.slice(pos, pos + 2); q.pos = pos;
+        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 題　得分 ${this.score}`;
+        $('fill-q').innerHTML = '';
+        $('fill-q').append(t.slice(0, pos), Object.assign(document.createElement('span'), { className: 'blank', textContent: '＿＿' }), t.slice(pos + 2));
+        const pool = new Set([q.ans]);
+        while (pool.size < 4) { const o = pick(data.lines).t, p = Math.floor(Math.random() * (o.length - 1)), s = o.slice(p, p + 2); if (s.length === 2 && !PUNCT.test(s)) pool.add(s); }
+        $('fill-opts').replaceChildren(...shuffle([...pool]).map((s) => {
+          const b = Object.assign(document.createElement('button'), { className: 'opt', textContent: s, type: 'button' });
+          b.addEventListener('click', () => this.answer(b, s)); return b;
+        }));
+        $('fill-msg').textContent = ''; $('fill-next').hidden = true;
+      },
+      answer(btn, s) {
+        const q = this.qs[this.i], right = s === q.ans;
+        if (right) this.score++;
+        document.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('right'); });
+        if (!right) btn.classList.add('wrong');
+        $('fill-q').querySelector('.blank').textContent = q.ans;
+        const a = document.createElement('a'); a.href = '/works/' + q.id + '/'; a.textContent = '〈' + q.title + '〉';
+        $('fill-msg').replaceChildren(right ? '答對了。出自 ' : '原本是「' + q.ans + '」。出自 ', a);
+        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 題　得分 ${this.score}`;
+        if (this.i < this.qs.length - 1) $('fill-next').hidden = false;
+        else { $('fill-restart').hidden = false; $('fill-msg').append(`　這局答對 ${this.score} 題。`); }
+      },
+    };
+    $('fill-next').addEventListener('click', () => { fill.i++; fill.show(); });
+    $('fill-restart').addEventListener('click', () => fill.start());
+
+    // 3. 拼詩
+    let mine = [[]];
+    const render = () => {
+      const box = $('mine');
+      const nonEmpty = mine.some((l) => l.length);
+      box.replaceChildren(...(nonEmpty ? mine.map((l) => Object.assign(document.createElement('p'), { textContent: l.join('') || '　' })) : [Object.assign(document.createElement('p'), { className: 'placeholder', textContent: '你的詩會出現在這裡' })]));
+    };
+    const deal = () => $('tiles').replaceChildren(...shuffle(data.tiles).slice(0, 28).map((t) => {
+      const b = Object.assign(document.createElement('button'), { className: 'tile', textContent: t, type: 'button' });
+      b.addEventListener('click', () => { mine[mine.length - 1].push(t); render(); }); return b;
+    }));
+    $('make-br').addEventListener('click', () => { if (mine[mine.length - 1].length) { mine.push([]); render(); } });
+    $('make-undo').addEventListener('click', () => { const l = mine[mine.length - 1]; if (l.length) l.pop(); else if (mine.length > 1) mine.pop(); render(); });
+    $('make-clear').addEventListener('click', () => { mine = [[]]; render(); });
+    $('make-shuffle').addEventListener('click', deal);
+    $('make-save').addEventListener('click', () => { const ls = mine.map((l) => l.join('')).filter(Boolean); if (ls.length) saveImage(ls, { caption: '我用讀心的詩句拼了一首詩', file: 'dushin-my-poem.png' }); });
+    deal();
+  </script>
+</Base>
+<style is:global>
+  .play { max-width: 760px; padding-block: 56px 0; }
+  .ph { text-align: center; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .ph h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: .3em; }
+  .tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 40px; }
+  .tabs button { background: none; border: 0; border-bottom: 2px solid transparent; padding: 12px 14px; min-height: 44px; font: inherit; font-size: 15px; letter-spacing: .2em; color: var(--muted); cursor: pointer; }
+  .tabs button[aria-selected='true'] { color: var(--ink); border-bottom-color: var(--ink); }
+  [hidden] { display: none !important; }
+  .game { display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; }
+  .hint { margin: 0; font-size: 15px; letter-spacing: .1em; color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+  .row.small .btn { padding: 0 16px; font-size: 13px; letter-spacing: .1em; }
+  button.btn { background: transparent; font: inherit; cursor: pointer; color: var(--ink); }
+  button.btn.btn-dark { background: var(--ink); color: var(--paper); }
+  button.btn:disabled { opacity: .4; cursor: default; }
+  .slip { position: relative; width: 260px; height: 420px; background: #fff; border: 1px solid var(--rule); box-shadow: 0 18px 40px -28px rgba(42,40,38,.4); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; }
+  .slip::before { content: ''; position: absolute; inset: 10px; border: 1px solid var(--rule); pointer-events: none; }
+  .no { position: absolute; top: 22px; font-size: 12px; letter-spacing: .3em; color: var(--accent); }
+  .slip-text { font-size: 21px; line-height: 2.2; letter-spacing: .2em; max-height: 280px; }
+  .slip-text p { margin: 0; }
+  .from { position: absolute; bottom: 20px; }
+  .flip { animation: flip .6s ease; }
+  @keyframes flip { 0% { transform: rotateY(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .flip { animation: none; } }
+  .q { margin: 8px 0; font-size: 24px; letter-spacing: .15em; line-height: 2; min-height: 48px; }
+  .blank { display: inline-block; min-width: 2.4em; border-bottom: 1px solid var(--ink); color: var(--accent); }
+  .opts { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px; }
+  .opt, .tile { min-height: 44px; padding: 0 20px; background: #fff; border: 1px solid var(--rule); font: inherit; font-size: 17px; letter-spacing: .15em; cursor: pointer; color: var(--ink); }
+  .opt:hover:not(:disabled), .tile:hover { border-color: var(--ink); }
+  .opt.right { border-color: #4F6B52; color: #3E5A41; }
+  .opt.wrong { border-color: #9A5A4E; color: #87473B; text-decoration: line-through; }
+  .poembox { width: 100%; min-height: 200px; background: #fff; border: 1px solid var(--rule); padding: 40px 24px; font-size: 20px; line-height: 2.1; letter-spacing: .15em; }
+  .poembox p { margin: 0; }
+  .placeholder { color: var(--muted); font-size: 15px; }
+  .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .tile { font-size: 15px; padding: 0 14px; }
+</style>

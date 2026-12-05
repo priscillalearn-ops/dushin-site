@@ -8,6 +8,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = title ? `${title}｜${site.name}` : `${site.name}｜${site.tagline}`;
 const nav = [
   ...Object.values(categories).map((c) => ({ href: `/${c.slug}/`, label: c.label })),
+  { href: '/play/', label: '遊樂場' },
   { href: '/book/', label: '詩集' },
   { href: '/shop/', label: '商店' },
   { href: '/about/', label: '關於' },
