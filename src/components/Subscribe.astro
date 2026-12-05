@@ -1,0 +1,20 @@
+---
+import site from '../data/site.json';
+// 電子報：之後接 Buttondown / Substack 等，把表單網址填到 site.json 的 newsletterUrl
+---
+<form id="subscribe" class="sub" action={site.newsletterUrl || undefined} method="post" target="_blank">
+  <label for="email">每月一封信，收到新的詩</label>
+  <div class="row">
+    <input id="email" name="email" type="email" placeholder="你的 Email" required />
+    <button type="submit" disabled={!site.newsletterUrl}>訂閱</button>
+  </div>
+  {!site.newsletterUrl && <span class="meta">電子報即將開放</span>}
+</form>
+<style>
+  .sub { display: flex; flex-direction: column; gap: 12px; }
+  label { font-size: 20px; font-weight: 600; }
+  .row { display: flex; flex-wrap: wrap; }
+  input { flex: 1 1 200px; min-height: 48px; border: 1px solid var(--ink); background: transparent; padding: 0 16px; font-size: 16px; font-family: var(--sans); }
+  button { min-height: 48px; background: var(--seal); color: #fff; border: 0; padding: 0 28px; font-size: 16px; font-family: var(--serif); cursor: pointer; }
+  button:disabled { opacity: .6; cursor: not-allowed; }
+</style>

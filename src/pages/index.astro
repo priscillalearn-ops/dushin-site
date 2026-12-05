@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import WorkCard from '../components/WorkCard.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+import Subscribe from '../components/Subscribe.astro';
+import { getWorks } from '../lib/works';
+import { categories } from '../data/categories';
+import site from '../data/site.json';
+import book from '../data/book.json';
+const works = await getWorks();
+const cover = works.find((w) => w.data.featured) ?? works[0];
+const latest = works.filter((w) => w !== cover).slice(0, 6);
+const coverLines = cover ? (cover.body ?? '').trim().split('\n').filter(Boolean).slice(0, 4) : [];
+---
+<Base>
+  {cover && (
+    <section class="wrap cover">
+      <a class="cover-art" href={`/works/${cover.id}/`} aria-label={`閱讀〈${cover.data.title}〉`}>
+        <div class="vertical lines">{coverLines.map((l, i) => <p class={i === coverLines.length - 1 ? 'hl' : ''}>{l}</p>)}</div>
+      </a>
+      <div class="cover-text">
+        <span class="kicker">本期封面 ・ {categories[cover.data.category].label}</span>
+        <h2>{cover.data.title}</h2>
+        {cover.data.excerpt && <p>{cover.data.excerpt}</p>}
+        <a class="btn" href={`/works/${cover.id}/`}>閱讀全文</a>
+      </div>
+    </section>
+  )}
+
+  <section class="wrap block">
+    <div class="section-head"><h2>最新作品</h2><span class="meta">{Object.values(categories).map((c) => c.label).join(' ・ ')}</span></div>
+    <div class="works">{latest.map((w) => <WorkCard work={w} />)}</div>
+  </section>
+
+  <section class="book-band">
+    <div class="wrap book">
+      <a href="/book/" class="book-cover" aria-label="詩集介紹">
+        <span class="latin">Poetry Collection</span>
+        <span class="vertical btitle">{book.title}</span>
+        <span>{site.author} 著</span>
+      </a>
+      <div class="book-text">
+        <span class="kicker">{book.subtitle} ・ {book.status}</span>
+        <h2>{book.headline}</h2>
+        <p>{book.description}</p>
+        <div class="actions">
+          <a class="btn btn-dark" href="/book/">預購 NT${book.price}</a>
+          <a class="link" href="/book/#preview">試讀</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <div class="section-head"><h2>商店</h2><a class="meta" href="/shop/">查看全部周邊 →</a></div>
+    <ProductGrid limit={4} />
+  </section>
+
+  <section class="wrap about">
+    <div class="about-text">
+      <h2>關於作者</h2>
+      <p>{site.about}</p>
+      <a class="meta" href="/about/">更多 →</a>
+    </div>
+    <div class="about-form"><Subscribe /></div>
+  </section>
+</Base>
+<style>
+  .cover { display: flex; flex-wrap: wrap; gap: 48px; padding-block: 56px; }
+  .cover-art { flex: 1 1 420px; min-height: 460px; background: var(--ink); color: var(--paper); padding: 48px; display: flex; justify-content: center; align-items: center; }
+  .cover-art:hover { color: var(--paper); }
+  .lines { font-size: 26px; line-height: 2.2; letter-spacing: .2em; max-height: 380px; }
+  .lines p { margin: 0; }
+  .lines .hl { color: #E0A396; }
+  .cover-text { flex: 1 1 420px; display: flex; flex-direction: column; justify-content: center; gap: 20px; align-items: flex-start; }
+  .cover-text h2 { margin: 0; font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; line-height: 1.25; }
+  .cover-text p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
+  .block { padding-block: 24px 64px; }
+  .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .book-band { background: var(--paper-2); }
+  .book { padding-block: 72px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center; }
+  .book-cover { flex: 0 1 300px; aspect-ratio: 3 / 4; background: var(--paper); border: 1px solid var(--ink); box-shadow: 12px 12px 0 var(--ink); display: flex; flex-direction: column; justify-content: space-between; padding: 32px; margin: 0 auto; }
+  .latin { font-family: var(--latin); font-style: italic; color: var(--muted); }
+  .btitle { font-size: 40px; font-weight: 900; letter-spacing: .3em; align-self: flex-end; }
+  .book-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 20px; }
+  .book-text h2 { margin: 0; font-size: clamp(32px, 4vw, 48px); font-weight: 900; line-height: 1.3; }
+  .book-text p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+  .link { border-bottom: 1px solid var(--ink); padding: 4px 0; }
+  .about { padding-block: 64px 0; position: relative; display: flex; flex-wrap: wrap; gap: 56px; }
+  .about::before { content: ''; position: absolute; top: 0; left: 32px; right: 32px; border-top: 2px solid var(--ink); }
+  @media (max-width: 600px) { .about::before { left: 20px; right: 20px; } }
+  .about-text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 16px; }
+  .about-text h2 { margin: 0; font-size: 28px; font-weight: 900; }
+  .about-text p { margin: 0; font-size: 17px; line-height: 2; color: var(--ink-2); }
+  .about-form { flex: 1 1 360px; }
+</style>

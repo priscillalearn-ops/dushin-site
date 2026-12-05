@@ -1,0 +1,111 @@
+# Pages CMS 後台設定：到 https://app.pagescms.org 用 GitHub 登入，選這個專案就能編輯
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: works
+    label: 作品（詩／散文／小說）
+    type: collection
+    path: src/content/works
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, category, date]
+      primary: title
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: 標題
+        type: string
+        required: true
+      - name: category
+        label: 文類
+        type: select
+        required: true
+        options:
+          values:
+            - value: poem
+              label: 詩
+            - value: prose
+              label: 散文
+            - value: fiction
+              label: 小說
+      - name: date
+        label: 日期
+        type: date
+        required: true
+      - name: excerpt
+        label: 節錄（顯示在列表上，兩三行）
+        type: text
+      - name: featured
+        label: 放在首頁封面
+        type: boolean
+        default: false
+      - name: vertical
+        label: 直排顯示（只對詩有效）
+        type: boolean
+        default: false
+      - name: inBook
+        label: 收錄於詩集
+        type: boolean
+        default: false
+      - name: tags
+        label: 標籤
+        type: string
+        list: true
+      - name: draft
+        label: 草稿（勾選就不會公開）
+        type: boolean
+        default: false
+      - name: note
+        label: 後記（可不填）
+        type: text
+      - name: instagram
+        label: Instagram 原文連結（可不填）
+        type: string
+      - name: body
+        label: 內文（詩的每一行直接換行，空一行就是分段）
+        type: text
+
+  - name: site
+    label: 網站設定與自我介紹
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, label: 刊名, type: string }
+      - { name: tagline, label: 副標, type: string }
+      - { name: issue, label: 期數文字, type: string }
+      - { name: author, label: 作者名, type: string }
+      - { name: about, label: 自我介紹, type: text }
+      - { name: instagram, label: Instagram 網址, type: string }
+      - { name: instagramHandle, label: Instagram 帳號, type: string }
+      - { name: newsletterUrl, label: 電子報表單網址, type: string }
+
+  - name: book
+    label: 詩集
+    type: file
+    path: src/data/book.json
+    fields:
+      - { name: title, label: 詩集名, type: string }
+      - { name: subtitle, label: 小標, type: string }
+      - { name: status, label: 狀態（例如：預購中）, type: string }
+      - { name: headline, label: 標題文案, type: string }
+      - { name: description, label: 介紹, type: text }
+      - { name: price, label: 價格（數字）, type: string }
+      - { name: buyUrl, label: 購買連結, type: string }
+      - { name: chapters, label: 分輯, type: string, list: true }
+
+  - name: products
+    label: 商店周邊
+    type: file
+    path: src/data/products.json
+    list: true
+    fields:
+      - { name: name, label: 商品名稱, type: string }
+      - { name: price, label: 價格（數字）, type: string }
+      - { name: image, label: 商品照片, type: image }
+      - { name: url, label: 購買連結（Pinkoi 等）, type: string }
+      - { name: note, label: 說明, type: string }

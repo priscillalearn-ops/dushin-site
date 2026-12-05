@@ -1,0 +1,24 @@
+---
+import products from '../data/products.json';
+const { limit } = Astro.props;
+const list = limit ? products.slice(0, limit) : products;
+---
+<div class="grid">
+  {list.map((p) => (
+    <div class="item">
+      {p.image ? <img src={p.image} alt={p.name} loading="lazy" /> : <div class="ph meta">［商品照片］</div>}
+      <h3>{p.name}</h3>
+      {p.note && <p class="meta">{p.note}</p>}
+      <span class="price">NT${p.price}</span>
+      {p.url && <a class="btn" href={p.url} target="_blank" rel="noopener">前往購買</a>}
+    </div>
+  ))}
+</div>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; margin-top: 32px; }
+  .item { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .item img, .ph { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper-2); display: flex; align-items: center; justify-content: center; }
+  h3 { margin: 0; font-size: 18px; font-weight: 600; }
+  p { margin: 0; }
+  .price { font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
+</style>

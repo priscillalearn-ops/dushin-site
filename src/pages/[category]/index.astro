@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import { getWorks } from '../../lib/works';
+import { categories, type CategoryKey } from '../../data/categories';
+export function getStaticPaths() {
+  return Object.entries(categories).map(([key, c]) => ({ params: { category: c.slug }, props: { key } }));
+}
+const { key } = Astro.props as { key: CategoryKey };
+const c = categories[key];
+const works = (await getWorks()).filter((w) => w.data.category === key);
+---
+<Base title={c.label}>
+  <section class="wrap page">
+    <div class="section-head"><h2>{c.label}</h2><span class="meta">{c.en} ・ 共 {works.length} 篇</span></div>
+    {works.length ? <div class="works">{works.map((w) => <WorkCard work={w} />)}</div> : <p class="meta empty">還沒有作品，敬請期待。</p>}
+  </section>
+</Base>
+<style>
+  .page { padding-block: 48px 24px; }
+  .works { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .empty { padding-block: 48px; }
+</style>
