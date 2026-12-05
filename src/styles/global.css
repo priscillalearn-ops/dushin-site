@@ -28,4 +28,4 @@ img { max-width: 100%; display: block; }
 .btn-dark { background: var(--ink); color: var(--paper); }
 .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 .vertical { writing-mode: vertical-rl; }
-.thumb { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; border: 1px solid var(--rule); }
+.thumb { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #fff; border: 1px solid var(--rule); }

@@ -1,0 +1,15 @@
+---
+// 自動使用 WebP 小圖（若有），並帶上尺寸避免版面跳動
+import fs from 'node:fs';
+import path from 'node:path';
+import sizes from '../data/image-sizes.json';
+interface Props { src: string; alt?: string; class?: string; widths?: number[]; sizes?: string; loading?: 'lazy' | 'eager' }
+const { src, alt = '', class: cls, widths = [480, 960], sizes: sz = '(max-width: 600px) 50vw, 400px', loading = 'lazy' } = Astro.props;
+const base = src.replace(/\.(jpe?g|png)$/i, '');
+const avail = widths.filter((w) => fs.existsSync(path.join(process.cwd(), 'public', `${base}-${w}.webp`)));
+const dim = (sizes as Record<string, number[]>)[src];
+---
+<picture>
+  {avail.length > 0 && <source type="image/webp" srcset={avail.map((w) => `${base}-${w}.webp ${w}w`).join(', ')} sizes={sz} />}
+  <img src={src} alt={alt} class={cls} loading={loading} decoding="async" width={dim?.[0]} height={dim?.[1]} />
+</picture>

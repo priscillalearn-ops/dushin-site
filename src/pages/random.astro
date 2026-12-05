@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { getWorks } from '../lib/works';
+const ids = (await getWorks()).map((w) => w.id);
+---
+<Base title="隨機讀一篇">
+  <section class="wrap" style="padding-block: 96px; text-align: center">
+    <p class="meta">正在為你翻開一頁……</p>
+    <noscript><a class="btn" href="/poems/">前往詩的列表</a></noscript>
+  </section>
+  <script is:inline define:vars={{ ids }}>
+    location.replace('/works/' + ids[Math.floor(Math.random() * ids.length)] + '/');
+  </script>
+</Base>

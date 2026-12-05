@@ -3,23 +3,42 @@ import Base from '../../layouts/Base.astro';
 import { render } from 'astro:content';
 import { getWorks, fmtDate } from '../../lib/works';
 import { categories } from '../../data/categories';
+import Pic from '../../components/Pic.astro';
+import site from '../../data/site.json';
+import WorkCard from '../../components/WorkCard.astro';
 export async function getStaticPaths() {
   const works = await getWorks();
-  return works.map((w, i) => ({ params: { id: w.id }, props: { work: w, prev: works[i + 1], next: works[i - 1] } }));
+  return works.map((w, i) => {
+    const same = works.filter((x) => x.data.category === w.data.category && x.id !== w.id);
+    // 文末推薦：同類作品中，依日期挑三篇分散的
+    const seed = [...w.id].reduce((a, ch) => a + ch.charCodeAt(0), 0);
+    const related = [0, 1, 2].map((k) => same[(seed + k * Math.floor(same.length / 3 + 1)) % Math.max(same.length, 1)]).filter((x, j, arr) => x && arr.indexOf(x) === j);
+    return { params: { id: w.id }, props: { work: w, prev: works[i + 1], next: works[i - 1], related } };
+  });
 }
-const { work, prev, next } = Astro.props;
+const { work, prev, next, related } = Astro.props;
 const { Content } = await render(work);
 const c = categories[work.data.category as keyof typeof categories];
 const isPoem = work.data.category === 'poem';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': isPoem ? 'CreativeWork' : 'Article',
+  genre: c.label,
+  headline: work.data.title,
+  datePublished: work.data.date.toISOString().slice(0, 10),
+  inLanguage: 'zh-Hant-TW',
+  author: { '@type': 'Person', name: site.author, url: site.instagram },
+  ...(work.data.image ? { image: new URL(work.data.image, Astro.site).href } : {}),
+};
 ---
-<Base title={work.data.title} description={work.data.excerpt} image={work.data.image}>
+<Base title={work.data.title} description={work.data.excerpt} image={work.data.image} type="article" jsonLd={jsonLd}>
   <article class="wrap piece">
     <header>
       <a class="kicker" href={`/${c.slug}/`}>{c.label}</a>
       <h1>{work.data.title}</h1>
       <span class="meta">{fmtDate(work.data.date)}{work.data.tags.length > 0 && ` ・ ${work.data.tags.join('、')}`}</span>
     </header>
-    {work.data.image && <figure class="art"><img src={work.data.image} alt={`〈${work.data.title}〉Instagram 貼文圖`} /></figure>}
+    {work.data.image && <figure class="art"><Pic src={work.data.image} alt={`〈${work.data.title}〉Instagram 貼文圖`} loading="eager" sizes="380px" /></figure>}
     <div class="center"><div class:list={['body', { poem: isPoem, vertical: isPoem && work.data.vertical }]}><Content /></div></div>
     {work.data.note && <aside class="note"><span class="kicker">後記</span><p>{work.data.note}</p></aside>}
     {work.data.instagram && <p class="meta ig"><a href={work.data.instagram} target="_blank" rel="noopener">在 Instagram 上看這篇 →</a></p>}
@@ -28,22 +47,31 @@ const isPoem = work.data.category === 'poem';
     {prev ? <a href={`/works/${prev.id}/`}>← {prev.data.title}</a> : <span></span>}
     {next ? <a href={`/works/${next.id}/`}>{next.data.title} →</a> : <span></span>}
   </nav>
+  {related.length > 0 && (
+    <section class="wrap more">
+      <div class="section-head"><h2>也許你也會喜歡</h2><a class="meta" href="/random/">隨機讀一篇 →</a></div>
+      <div class="grid">{related.map((w) => <WorkCard work={w} />)}</div>
+    </section>
+  )}
 </Base>
 <style>
   .piece { max-width: 720px; padding-block: 72px 32px; }
   header { text-align: center; display: flex; flex-direction: column; gap: 16px; align-items: center; margin-bottom: 56px; }
   h1 { margin: 0; font-size: clamp(26px, 4vw, 36px); font-weight: 600; line-height: 1.5; letter-spacing: .12em; }
   .art { margin: 0 auto 64px; max-width: 380px; }
-  .art img { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 18px 40px -28px rgba(42,40,38,.4); }
+  .art :global(img) { width: 100%; height: auto; border: 1px solid var(--rule); box-shadow: 0 18px 40px -28px rgba(42,40,38,.4); }
   .center { display: flex; justify-content: center; }
   .body { font-size: 17px; line-height: 2.2; letter-spacing: .04em; color: var(--ink-2); }
   .body :global(p) { margin: 0 0 1.8em; white-space: pre-line; }
   .poem { text-align: center; letter-spacing: .1em; }
-  .poem.vertical { text-align: start; max-width: 100%; height: min(70vh, 520px); overflow-x: auto; letter-spacing: .2em; line-height: 2.5; }
+  .poem.vertical { text-align: start; max-width: 100%; height: fit-content; max-height: min(70vh, 520px); overflow-x: auto; letter-spacing: .2em; line-height: 2.5; }
   .poem.vertical :global(p) { margin: 0 0 0 2.2em; }
   .poem.vertical :global(p:last-child) { margin: 0; }
   .note { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--rule); }
   .note p { margin: 12px 0 0; white-space: pre-line; font-size: 15px; line-height: 2.1; color: var(--muted); }
   .ig { margin-top: 36px; text-align: center; }
   .pager { max-width: 720px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid var(--rule); padding-block: 28px; font-size: 15px; letter-spacing: .05em; }
+  .more { padding-block: 48px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px 32px; margin-top: 32px; }
+  @media (max-width: 600px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; } }
 </style>

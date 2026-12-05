@@ -7,6 +7,7 @@ import { getWorks } from '../lib/works';
 import { categories } from '../data/categories';
 import site from '../data/site.json';
 import book from '../data/book.json';
+import Pic from '../components/Pic.astro';
 const works = await getWorks();
 const cover = works.find((w) => w.data.featured) ?? works[0];
 const latest = works.filter((w) => w !== cover).slice(0, 6);
@@ -17,13 +18,14 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
   <section class="wrap intro">
     <p class="motto">{site.motto}</p>
     <p class="meta">{counts.map((c) => `${c.label} ${c.n}`).join('　・　')}</p>
+    <a class="meta rand" href="/random/">隨機讀一篇 →</a>
   </section>
 
   {cover && (
     <section class="wrap cover">
       <a class="cover-art" href={`/works/${cover.id}/`} aria-label={`閱讀〈${cover.data.title}〉`}>
         {cover.data.image
-          ? <img src={cover.data.image} alt="" />
+          ? <Pic src={cover.data.image} alt={`〈${cover.data.title}〉`} loading="eager" sizes="(max-width: 760px) 100vw, 520px" />
           : <div class="vertical lines">{coverLines.map((l) => <p>{l}</p>)}</div>}
       </a>
       <div class="cover-text">
@@ -63,7 +65,7 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
   </section>
 
   <section class="wrap about">
-    <img src="/images/avatar.jpg" alt={`${site.author}的大頭貼`} class="about-avatar" />
+    <Pic src="/images/avatar.jpg" alt={`${site.author}的大頭貼`} class="about-avatar" widths={[480]} sizes="120px" />
     <div class="about-text">
       <h2>關於作者</h2>
       <p>{site.about}</p>
@@ -75,16 +77,17 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
 <style>
   .intro { text-align: center; padding-block: 56px 8px; display: flex; flex-direction: column; gap: 14px; }
   @media (max-width: 600px) { .motto { font-size: 16px; letter-spacing: .15em; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
+  .rand { align-self: center; padding: 8px 0; border-bottom: 1px solid var(--rule); }
   .motto { margin: 0; font-size: 20px; letter-spacing: .25em; line-height: 2; color: var(--ink-2); }
   .cover { display: flex; flex-wrap: wrap; gap: 64px; padding-block: 56px 72px; align-items: center; }
   .cover-art { flex: 1 1 400px; max-width: 520px; background: var(--paper-2); }
-  .cover-art img { width: 100%; height: auto; }
+  .cover-art :global(img) { width: 100%; height: auto; }
   .lines { font-size: 22px; line-height: 2.2; letter-spacing: .2em; padding: 56px; height: 460px; margin: 0 auto; }
   .lines p, .excerpt p { margin: 0; }
   .cover-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
   .cover-text h2 { margin: 0; font-size: clamp(28px, 3.2vw, 38px); font-weight: 600; letter-spacing: .12em; line-height: 1.4; }
   .cexcerpt { margin: 0; font-size: 15px; line-height: 2.1; letter-spacing: .08em; color: var(--muted); }
-  .cover-art img { border: 1px solid var(--rule); }
+  .cover-art :global(img) { border: 1px solid var(--rule); }
   .block { padding-block: 40px 72px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 48px 40px; margin-top: 36px; }
   .book { display: flex; flex-wrap: wrap; gap: 64px; align-items: center; padding-block: 72px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
@@ -96,7 +99,7 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
   .book-text p { margin: 0; font-size: 16px; line-height: 2; color: var(--ink-2); }
   .actions { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
   .about { display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start; padding-block: 72px 0; border-top: 1px solid var(--rule); }
-  .about-avatar { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
+  :global(.about-avatar) { width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 1px solid var(--rule); }
   .about-text { flex: 1 1 320px; display: flex; flex-direction: column; gap: 14px; }
   .about-text h2 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: .3em; }
   .about-text p { margin: 0; font-size: 15px; line-height: 2.1; color: var(--ink-2); }

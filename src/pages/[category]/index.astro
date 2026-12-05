@@ -9,16 +9,50 @@ export function getStaticPaths() {
 const { key } = Astro.props as { key: CategoryKey };
 const c = categories[key];
 const works = (await getWorks()).filter((w) => w.data.category === key);
+const years = [...new Set(works.map((w) => w.data.date.getFullYear()))];
+const byYear = years.map((y) => ({ y, items: works.filter((w) => w.data.date.getFullYear() === y) }));
 ---
-<Base title={c.label}>
+<Base title={c.label} description={`${c.label}・共 ${works.length} 篇`}>
   <section class="wrap page">
-    <div class="section-head"><h2>{c.label}</h2><span class="meta">{c.en} ・ 共 {works.length} 篇</span></div>
-    {works.length ? <div class="works">{works.map((w) => <WorkCard work={w} />)}</div> : <p class="meta empty">還沒有作品，敬請期待。</p>}
+    <div class="section-head"><h2>{c.label}</h2><span class="meta">{c.en}　共 {works.length} 篇</span></div>
+    {works.length > 0 && (
+      <div class="tools">
+        <nav class="years" aria-label="依年份跳轉">{byYear.map((g) => <a href={`#y${g.y}`}>{g.y}</a>)}</nav>
+        <label class="search"><span class="sr">搜尋標題或內文</span><input id="q" type="search" placeholder="搜尋標題或字句" /></label>
+      </div>
+    )}
+    {works.length ? byYear.map((g) => (
+      <section class="year" id={`y${g.y}`} data-year>
+        <h3 class="yh latin">{g.y}</h3>
+        <div class="works">{g.items.map((w) => <div data-q={`${w.data.title} ${w.data.excerpt ?? ''} ${(w.body ?? '').slice(0, 400)}`}><WorkCard work={w} /></div>)}</div>
+      </section>
+    )) : <p class="meta empty">還沒有作品，敬請期待。</p>}
+    <p class="meta none" id="none" hidden>找不到符合的作品。</p>
   </section>
 </Base>
+<script>
+  const q = document.getElementById('q') as HTMLInputElement | null;
+  q?.addEventListener('input', () => {
+    const v = q.value.trim();
+    let shown = 0;
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach((sec) => {
+      let n = 0;
+      sec.querySelectorAll<HTMLElement>('[data-q]').forEach((el) => { const ok = !v || (el.dataset.q ?? '').includes(v); el.hidden = !ok; if (ok) n++; });
+      sec.hidden = n === 0; shown += n;
+    });
+    (document.getElementById('none') as HTMLElement).hidden = shown > 0;
+  });
+</script>
 <style>
   .page { padding-block: 48px 24px; }
-  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 48px 36px; margin-top: 36px; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+  .years { display: flex; flex-wrap: wrap; gap: 4px 20px; font-family: var(--sans); font-size: 13px; letter-spacing: .1em; color: var(--muted); }
+  .years a { padding: 8px 0; }
+  .search input { min-height: 44px; width: min(280px, 100%); border: 1px solid var(--rule); background: #fff; padding: 0 14px; font-size: 14px; font-family: var(--sans); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .year { scroll-margin-top: 24px; }
+  .yh { margin: 56px 0 0; font-size: 30px; font-weight: 400; color: var(--muted); border-bottom: 1px solid var(--rule); padding-bottom: 8px; }
+  .works { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 48px 36px; margin-top: 32px; }
   @media (max-width: 600px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; } }
-  .empty { padding-block: 48px; }
+  .empty, .none { padding-block: 48px; }
 </style>
