@@ -100,7 +100,7 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
       x.fillStyle = '#FAF8F4'; x.fillRect(0, 0, W, H);
       x.strokeStyle = '#E2DDD4'; x.lineWidth = 2; x.strokeRect(60, 60, W - 120, H - 120);
       x.fillStyle = '#2A2826';
-      const size = 48; x.font = `400 ${size}px "Noto Serif TC", serif`; x.textBaseline = 'middle'; x.textAlign = 'center';
+      const size = 48; x.font = `400 ${size}px "LXGW WenKai TC", "Noto Serif TC", serif`; x.textBaseline = 'middle'; x.textAlign = 'center';
       if (vertical) {
         const gap = size * 1.9, total = (lines.length - 1) * gap;
         lines.forEach((l, i) => {
@@ -111,7 +111,7 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
         const lh = size * 1.9, top = H / 2 - ((lines.length - 1) * lh) / 2;
         lines.forEach((l, i) => x.fillText(l, W / 2, top + i * lh));
       }
-      x.fillStyle = '#6F6A63'; x.font = `400 26px "Noto Serif TC", serif`;
+      x.fillStyle = '#6F6A63'; x.font = `400 26px "LXGW WenKai TC", "Noto Serif TC", serif`;
       x.fillText(caption, W / 2, H - 130);
       x.font = `italic 400 26px "Cormorant Garamond", serif`;
       x.fillText(location.host, W / 2, H - 90);
