@@ -5,7 +5,7 @@ date: "2023-03-10"
 excerpt: "如果我能坦誠心意 / 誠實的面對自己 / 知道自己喜歡吃什麼"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CpmprgIPb8B/"

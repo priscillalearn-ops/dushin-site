@@ -5,7 +5,7 @@ date: "2025-01-17"
 excerpt: "他是你的全心 / 傷了他你鐵定會傷心"
 featured: false
 vertical: true
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DE7OlvtzSbI/"

@@ -5,7 +5,7 @@ date: "2024-05-24"
 excerpt: "因為總有光的指引，所以無論在何處的我們，都在路上了。"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C7YYYezvdIt/"

@@ -5,7 +5,7 @@ date: "2025-02-20"
 excerpt: "我想成為那樣子的人 / 真誠的笑 坦誠的哭 / 知道自己喜歡什麼"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DGTPeaFTtqZ/"

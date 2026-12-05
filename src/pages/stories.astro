@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+---
+<Base title="你說，我寫｜投稿你的故事" description="把你的故事寄給讀心。無論悲喜，我會試著把它寫成一首屬於你的詩。">
+  <section class="wrap st">
+    <header class="ph">
+      <span class="kicker">YOUR STORY</span>
+      <h1>你說，我寫</h1>
+      <p class="lead">把你的故事，放在我掌心吧。<br />像一封沒有寄出的信，安靜卻滾燙。</p>
+    </header>
+
+    <div class="how">
+      <p>這裡不收作品，收的是<strong>你的故事</strong>：一段失眠的夜、一個說不出口的人、一件放在心上很久的事，無論悲喜都可以。</p>
+      <p>我會一則一則讀，挑一些寫成極短的詩。寫好的詩會放在網站和 Instagram {site.instagramHandle} 上；你的故事本身不會被公開。</p>
+    </div>
+
+    <form id="story-form" class="form" novalidate>
+      <label for="f-story">你的故事 <span class="meta">（必填）</span></label>
+      <textarea id="f-story" name="story" rows="10" maxlength="3000" required placeholder="從哪裡開始都可以⋯⋯"></textarea>
+      <span class="meta count" id="f-count">0 / 3000</span>
+
+      <label for="f-name">想被怎麼稱呼 <span class="meta">（選填，可以是暱稱）</span></label>
+      <input id="f-name" name="name" maxlength="40" autocomplete="nickname" />
+
+      <fieldset>
+        <legend>寫成詩之後</legend>
+        <label class="radio"><input type="radio" name="consent" value="public" checked /> 可以公開這首詩（不會公開你的故事和稱呼）</label>
+        <label class="radio"><input type="radio" name="consent" value="private" /> 只想說給讀心聽，不用寫成詩</label>
+      </fieldset>
+
+      <label for="f-contact">寫好了要怎麼通知你 <span class="meta">（選填：IG 帳號或 Email）</span></label>
+      <input id="f-contact" name="contact" maxlength="120" autocomplete="email" />
+
+      <div class="hp" aria-hidden="true"><label for="f-web">網站</label><input id="f-web" name="website" tabindex="-1" autocomplete="off" /></div>
+
+      <button class="btn btn-dark" type="submit" id="f-send">寄給讀心</button>
+      <p class="meta" id="f-msg" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="thanks" id="thanks" hidden>
+      <p class="big">收到了。</p>
+      <p>謝謝你願意把它交給我。<br />我不會急著拆開，會先輕輕坐著，讓字句自己長成一棵會開花的樹。</p>
+      <a class="btn" href="/play/">去遊樂場抽一支籤</a>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('story-form') as HTMLFormElement;
+    const story = document.getElementById('f-story') as HTMLTextAreaElement;
+    const msg = document.getElementById('f-msg')!;
+    const send = document.getElementById('f-send') as HTMLButtonElement;
+    story.addEventListener('input', () => { document.getElementById('f-count')!.textContent = `${story.value.length} / 3000`; });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (story.value.trim().length < 10) { msg.textContent = '故事好像太短了，再多說一點點吧。'; story.focus(); return; }
+      send.disabled = true; msg.textContent = '寄送中⋯⋯';
+      const data = Object.fromEntries(new FormData(form));
+      try {
+        const r = await fetch('/api/stories', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+        const j = await r.json();
+        if (!j.ok) throw new Error(j.error || '寄送失敗');
+        form.hidden = true; document.getElementById('thanks')!.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (err) {
+        msg.textContent = (err as Error).message + '，請稍後再試一次。';
+        send.disabled = false;
+      }
+    });
+  </script>
+</Base>
+<style>
+  .st { max-width: 640px; padding-block: 56px 32px; }
+  .ph { text-align: center; display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+  .ph h1 { margin: 0; font-size: 30px; font-weight: 600; letter-spacing: .3em; }
+  .lead { margin: 8px 0 0; font-size: 17px; line-height: 2; color: var(--ink-2); }
+  .how { border-block: 1px solid var(--rule); padding: 20px 0; margin-bottom: 40px; }
+  .how p { margin: 0 0 10px; font-size: 16px; line-height: 2; color: var(--ink-2); }
+  .how p:last-child { margin: 0; }
+  .how strong { font-weight: 600; color: var(--ink); }
+  .form { display: flex; flex-direction: column; gap: 10px; }
+  .form > label, legend { font-size: 16px; letter-spacing: .1em; margin-top: 18px; }
+  textarea, input:not([type='radio']) { width: 100%; border: 1px solid var(--rule); background: #fff; font: inherit; font-size: 17px; line-height: 1.9; padding: 14px 16px; color: var(--ink); }
+  textarea:focus, input:focus { outline: none; border-color: var(--ink); }
+  .count { align-self: flex-end; }
+  fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+  .radio { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--ink-2); min-height: 36px; }
+  .hp { position: absolute; left: -9999px; }
+  .form .btn { margin-top: 24px; align-self: center; }
+  button.btn { font: inherit; cursor: pointer; }
+  button.btn:disabled { opacity: .5; }
+  #f-msg { text-align: center; min-height: 1.5em; }
+  .thanks { text-align: center; display: flex; flex-direction: column; gap: 18px; align-items: center; padding-block: 24px; }
+  .thanks p { margin: 0; font-size: 17px; line-height: 2.1; color: var(--ink-2); }
+  .thanks .big { font-size: 26px; letter-spacing: .3em; color: var(--ink); }
+  [hidden] { display: none !important; }
+</style>

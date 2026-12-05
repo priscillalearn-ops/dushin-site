@@ -5,7 +5,7 @@ date: "2022-05-06"
 excerpt: "夢裡的我好勇敢 / 暢所欲言的 / 說出那些難言之隱"
 featured: false
 vertical: true
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CdOQEflvixp/"

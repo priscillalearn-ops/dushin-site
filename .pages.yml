@@ -98,9 +98,24 @@ content:
       - { name: status, label: 狀態（例如：預購中）, type: string }
       - { name: headline, label: 標題文案, type: string }
       - { name: description, label: 介紹, type: text }
+      - { name: intro, label: 寫在前面, type: text }
       - { name: price, label: 價格（數字）, type: string }
-      - { name: buyUrl, label: 購買連結, type: string }
-      - { name: chapters, label: 分輯, type: string, list: true }
+      - { name: buyUrl, label: 購買連結（填了就會出現預購按鈕）, type: string }
+      - name: specs
+        label: 書籍資訊
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 項目, type: string }
+          - { name: value, label: 內容, type: string }
+      - name: chapters
+        label: 分輯與收錄作品
+        type: object
+        list: true
+        fields:
+          - { name: name, label: 輯名, type: string }
+          - { name: note, label: 一句介紹, type: string }
+          - { name: works, label: 收錄作品（作品檔名，例如 2024-10-11-da_92daviha）, type: string, list: true }
 
   - name: products
     label: 商店周邊

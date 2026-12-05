@@ -5,7 +5,7 @@ date: "2023-06-29"
 excerpt: "是你告訴我 / 會有人愛我 / 即使我並不愛我自己"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CuFKkdbPJaJ/"

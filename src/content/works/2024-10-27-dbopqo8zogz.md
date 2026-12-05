@@ -5,7 +5,7 @@ date: "2024-10-27"
 excerpt: "陽光比想像的快曬進來 / 在這昏暗發沉的日子"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DBoPQo8zoGz/"

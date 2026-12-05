@@ -20,7 +20,7 @@ for (const w of poems) {
 }
 const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: site.name };
 ---
-<Base title="詩的遊樂場" description="抽一句心籤、猜猜被挖掉的字、用詩句碎片拼一首自己的詩。">
+<Base title="詩的遊樂場" description="抽一句心籤、替一句詩接下一句、用詩句碎片拼一首自己的詩。">
   <section class="wrap play">
     <header class="ph">
       <span class="kicker">PLAY</span>
@@ -30,7 +30,7 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
 
     <div class="tabs" role="tablist" aria-label="選擇遊戲">
       <button role="tab" aria-selected="true" aria-controls="g-draw" id="t-draw" data-tab="draw">抽一句心籤</button>
-      <button role="tab" aria-selected="false" aria-controls="g-fill" id="t-fill" data-tab="fill">詩句填空</button>
+      <button role="tab" aria-selected="false" aria-controls="g-next" id="t-next" data-tab="next">接一句</button>
       <button role="tab" aria-selected="false" aria-controls="g-make" id="t-make" data-tab="make">拼一首詩</button>
     </div>
 
@@ -48,16 +48,19 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
       </div>
     </section>
 
-    <!-- 填空 -->
-    <section class="game" id="g-fill" role="tabpanel" aria-labelledby="t-fill" hidden>
-      <p class="hint">每句詩挖掉兩個字，選你心裡的那兩個字，再看看原句怎麼寫。沒有對錯。</p>
-      <p class="meta" id="fill-progress"></p>
-      <p class="q" id="fill-q" aria-live="polite"></p>
-      <div class="opts" id="fill-opts"></div>
-      <p class="meta" id="fill-msg" aria-live="polite"></p>
-      <div class="row">
-        <button class="btn" id="fill-next" hidden>下一句</button>
-        <button class="btn btn-dark" id="fill-restart" hidden>再讀十句</button>
+    <!-- 接一句 -->
+    <section class="game" id="g-next" role="tabpanel" aria-labelledby="t-next" hidden>
+      <p class="hint">這是讀心的一句詩。下一句，換你來寫。</p>
+      <div class="poembox duet">
+        <p class="hers" id="next-line"></p>
+        <label class="sr" for="next-mine">你的下一句</label>
+        <textarea id="next-mine" rows="2" maxlength="40" placeholder="寫下你的下一句⋯⋯"></textarea>
+        <p class="orig meta" id="next-orig" hidden></p>
+      </div>
+      <div class="row small">
+        <button class="btn" id="next-new">換一句</button>
+        <button class="btn" id="next-reveal">看看原本的下一句</button>
+        <button class="btn btn-dark" id="next-save">存成圖片</button>
       </div>
     </section>
 
@@ -87,7 +90,6 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
     document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => {
       document.querySelectorAll('[data-tab]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
       document.querySelectorAll('.game').forEach((g) => (g.hidden = g.id !== 'g-' + b.dataset.tab));
-      if (b.dataset.tab === 'fill' && !fill.started) fill.start();
     }));
 
     // 存圖
@@ -129,44 +131,23 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
     });
     $('draw-save').addEventListener('click', () => current && saveImage([current.t, current.n].filter(Boolean), { vertical: true, caption: `${$('slip-no').textContent}　出自〈${current.title}〉`, file: 'dushin-xinqian.png' }));
 
-    // 2. 填空
-    const PUNCT = /[\s　，、。！？；：「」『』《》（）()…⋯—\-]/;
-    const fill = {
-      started: false, i: 0, qs: [],
-      start() {
-        this.started = true; this.i = 0;
-        const ok = data.lines.filter((l) => l.t.length >= 6 && !PUNCT.test(l.t));
-        this.qs = shuffle(ok).slice(0, 10);
-        $('fill-restart').hidden = true; this.show();
-      },
-      show() {
-        const q = this.qs[this.i], t = q.t, pos = 1 + Math.floor(Math.random() * (t.length - 3));
-        q.ans = t.slice(pos, pos + 2); q.pos = pos;
-        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 句`;
-        $('fill-q').innerHTML = '';
-        $('fill-q').append(t.slice(0, pos), Object.assign(document.createElement('span'), { className: 'blank', textContent: '＿＿' }), t.slice(pos + 2));
-        const pool = new Set([q.ans]);
-        while (pool.size < 4) { const o = pick(data.lines).t, p = Math.floor(Math.random() * (o.length - 1)), s = o.slice(p, p + 2); if (s.length === 2 && !PUNCT.test(s)) pool.add(s); }
-        $('fill-opts').replaceChildren(...shuffle([...pool]).map((s) => {
-          const b = Object.assign(document.createElement('button'), { className: 'opt', textContent: s, type: 'button' });
-          b.addEventListener('click', () => this.answer(b, s)); return b;
-        }));
-        $('fill-msg').textContent = ''; $('fill-next').hidden = true;
-      },
-      answer(btn, s) {
-        const q = this.qs[this.i], right = s === q.ans;
-                document.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('right'); });
-        if (!right) btn.classList.add('mine');
-        $('fill-q').querySelector('.blank').textContent = q.ans;
-        const a = document.createElement('a'); a.href = '/works/' + q.id + '/'; a.textContent = '〈' + q.title + '〉';
-        $('fill-msg').replaceChildren(right ? '和原句一樣。出自 ' : '你寫下「' + s + '」，原句是「' + q.ans + '」。出自 ', a);
-        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 句`;
-        if (this.i < this.qs.length - 1) $('fill-next').hidden = false;
-        else { $('fill-restart').hidden = false; $('fill-msg').append('　十句讀完了。'); }
-      },
+    // 2. 接一句
+    const nextPool = data.lines.filter((l) => l.n);
+    let nx = null;
+    const newNext = () => {
+      nx = pick(nextPool);
+      $('next-line').textContent = nx.t; $('next-mine').value = ''; $('next-orig').hidden = true;
     };
-    $('fill-next').addEventListener('click', () => { fill.i++; fill.show(); });
-    $('fill-restart').addEventListener('click', () => fill.start());
+    $('next-new').addEventListener('click', newNext);
+    $('next-reveal').addEventListener('click', () => {
+      const o = $('next-orig'); o.replaceChildren('原本的下一句是「' + nx.n + '」　出自 ', Object.assign(document.createElement('a'), { href: '/works/' + nx.id + '/', textContent: '〈' + nx.title + '〉' })); o.hidden = false;
+    });
+    $('next-save').addEventListener('click', () => {
+      const mine = $('next-mine').value.trim();
+      if (!mine) { $('next-mine').focus(); return; }
+      saveImage([nx.t, ...mine.split('\n').map((l) => l.trim()).filter(Boolean)], { caption: '我替讀心的詩，接了下一句', file: 'dushin-next-line.png' });
+    });
+    newNext();
 
     // 3. 拼詩
     let mine = [[]];
@@ -211,16 +192,17 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
   .flip { animation: flip .6s ease; }
   @keyframes flip { 0% { transform: rotateY(90deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { .flip { animation: none; } }
-  .q { margin: 8px 0; font-size: 24px; letter-spacing: .15em; line-height: 2; min-height: 48px; }
-  .blank { display: inline-block; min-width: 2.4em; border-bottom: 1px solid var(--ink); color: var(--accent); }
-  .opts { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px; }
-  .opt, .tile { min-height: 44px; padding: 0 20px; background: #fff; border: 1px solid var(--rule); font: inherit; font-size: 17px; letter-spacing: .15em; cursor: pointer; color: var(--ink); }
-  .opt:hover:not(:disabled), .tile:hover { border-color: var(--ink); }
-  .opt.right { border-color: var(--accent); color: var(--accent); }
-  .opt.mine { border-color: var(--ink); color: var(--ink); }
+  .tile { min-height: 44px; padding: 0 20px; background: #fff; border: 1px solid var(--rule); font: inherit; font-size: 17px; letter-spacing: .15em; cursor: pointer; color: var(--ink); }
+  .tile:hover { border-color: var(--ink); }
   .poembox { width: 100%; min-height: 200px; background: #fff; border: 1px solid var(--rule); padding: 40px 24px; font-size: 20px; line-height: 2.1; letter-spacing: .15em; }
   .poembox p { margin: 0; }
   .placeholder { color: var(--muted); font-size: 15px; }
   .tiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .tile { font-size: 15px; padding: 0 14px; }
+  .duet { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .hers { font-size: 22px; letter-spacing: .15em; }
+  .duet textarea { width: 100%; max-width: 480px; border: 0; border-bottom: 1px solid var(--ink); background: transparent; font: inherit; font-size: 20px; line-height: 2; letter-spacing: .12em; text-align: center; color: var(--accent); resize: none; padding: 4px 0; }
+  .duet textarea:focus { outline: none; border-bottom-color: var(--accent); }
+  .orig { margin: 8px 0 0; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 </style>

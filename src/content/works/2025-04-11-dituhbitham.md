@@ -5,7 +5,7 @@ date: "2025-04-11"
 excerpt: "我有很多樣子 / 你全都知道 / 卻從來不說破"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DITuhBITHAm/"

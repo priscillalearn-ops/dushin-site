@@ -18,7 +18,7 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
   <section class="wrap intro">
     <p class="motto">{site.motto}</p>
     <p class="meta">{counts.map((c) => `${c.label} ${c.n}`).join('　・　')}</p>
-    <p class="links"><a class="meta rand" href="/random/">隨機讀一篇 →</a><a class="meta rand" href="/play/">抽一句心籤 →</a></p>
+    <p class="links"><a class="meta rand" href="/random/">隨機讀一篇 →</a><a class="meta rand" href="/play/">抽一句心籤 →</a><a class="meta rand" href="/stories/">寄給我你的故事 →</a></p>
   </section>
 
   {cover && (
@@ -53,8 +53,8 @@ const counts = Object.entries(categories).map(([k, c]) => ({ ...c, n: works.filt
       <h2>{book.headline}</h2>
       <p>{book.description}</p>
       <div class="actions">
-        <a class="btn btn-dark" href="/book/">預購 NT${book.price}</a>
-        <a class="meta" href="/book/#preview">試讀 →</a>
+        <a class="btn btn-dark" href="/book/">看詩集介紹</a>
+        <a class="meta" href="/book/#toc">目次 →</a>
       </div>
     </div>
   </section>

@@ -5,7 +5,7 @@ date: "2025-01-18"
 excerpt: "那些不重要的話 / 曾經用歲月拍下 / 一張張的回憶片刻"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/DE_hacsTfWq/"

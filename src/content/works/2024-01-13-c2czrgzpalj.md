@@ -5,7 +5,7 @@ date: "2024-01-13"
 excerpt: "好好的長大 / 即使什麼也不太知道 / 知道長大擁有的更多"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/C2CzRGzPalJ/"

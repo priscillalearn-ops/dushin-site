@@ -5,7 +5,7 @@ date: "2022-04-09"
 excerpt: "我還是一樣愛你 / 也好喜歡那樣單純愛你的自己 / 我好想你"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CcIiCJuvq8H/"

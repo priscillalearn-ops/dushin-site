@@ -5,7 +5,7 @@ date: "2023-03-25"
 excerpt: "會有人愛你 / 即使他可能也不太愛自己 / 他努力記著你所有喜歡的東西"
 featured: false
 vertical: false
-inBook: true
+inBook: false
 tags: []
 draft: false
 instagram: "https://www.instagram.com/priscilla_learn_/p/CqPIsjsPOEB/"

@@ -1,10 +1,118 @@
 {
-  "title": "［詩集名］",
-  "subtitle": "第一本詩集",
-  "status": "預購中",
-  "headline": "把 Instagram 上的詩，收成一本可以翻的書",
-  "description": "收錄［數量］首詩，分為［幾］輯。［一句介紹這本詩集的主題。］",
-  "price": "［價格］",
+  "title": "此刻即是前方",
+  "subtitle": "讀心　第一本詩集",
+  "status": "籌備中",
+  "headline": "放心，總有個人能讀懂你的心",
+  "description": "收錄 56 首詩，從 2021 年寫到 2026 年。分為四輯：從說不好的告白、陪你淋的那場雨、失眠的夜，一路走到學會接住自己。寫給每一個還在路上、還在練習的人。",
+  "intro": "這些詩大多先出現在 Instagram 上，寫在某個睡不著的深夜，或某個想對誰說話、卻說不出口的時刻。收進書裡，是想讓它們有一個可以被翻開、被摺頁、被放在床邊的地方。如果你剛好也在下雨，希望其中有一句，能替你撐一下傘。",
+  "price": "380",
+  "specs": [
+    {
+      "label": "作者",
+      "value": "Priscilla"
+    },
+    {
+      "label": "收錄",
+      "value": "56 首詩・四輯"
+    },
+    {
+      "label": "開本",
+      "value": "14.8 × 21 cm（A5）"
+    },
+    {
+      "label": "頁數",
+      "value": "約 176 頁"
+    },
+    {
+      "label": "裝幀",
+      "value": "平裝・直排"
+    },
+    {
+      "label": "出版",
+      "value": "讀心　2027 年（預計）"
+    }
+  ],
   "buyUrl": "",
-  "chapters": ["［第一輯名］", "［第二輯名］", "［第三輯名］"]
+  "chapters": [
+    {
+      "name": "輯一　會有人愛你",
+      "note": "關於愛，和那些說不好、卻很想說的告白。",
+      "works": [
+        "2022-01-10-cyi1bsdvpd9",
+        "2022-03-16-cbkze5tvb2_",
+        "2022-06-27-cfuiwuqvirj",
+        "2022-10-11-cjkvg4dv5n8",
+        "2022-11-23-cltxnq8pf1n",
+        "2022-12-30-cmzitslvrl4",
+        "2023-05-12-csk36cypbzd",
+        "2023-06-04-cteuc3ppt1k",
+        "2023-11-23-c0bqa2_vtmk",
+        "2023-07-22-cvaatzepbfz",
+        "2024-08-05-c_unifrpgvn",
+        "2024-10-04-datdecizced",
+        "2025-02-16-dgkh_qsz8xj"
+      ]
+    },
+    {
+      "name": "輯二　你還好嗎",
+      "note": "寫給正在下雨的你：陪伴、擁抱，和一片 OK 繃。",
+      "works": [
+        "2022-06-22-cfgw08_pjfy",
+        "2023-02-13-com1icavo08",
+        "2023-09-22-cxgwpkns8us",
+        "2022-10-19-cj5bofvpa76",
+        "2023-08-11-cvztc8qvvtl",
+        "2022-04-25-cczxlhtvmx2",
+        "2023-11-30-c0tr7wyv__l",
+        "2021-11-28-cw0qlh2vfgh",
+        "2025-06-27-dlavru8zxfr",
+        "2026-01-25-dt7xm0cjzrf",
+        "2026-01-24-dt5yw2xj2sb",
+        "2026-01-17-dtnbtfod_km",
+        "2025-09-26-dpexxymj_g_"
+      ]
+    },
+    {
+      "name": "輯三　一週有幾天",
+      "note": "告別、失眠與憂傷。那些沒有說出口的，都在這裡。",
+      "works": [
+        "2022-08-03-cgzfse_vltq",
+        "2023-04-23-cryohvsvn0w",
+        "2024-08-02-c_mhux4pzij",
+        "2025-08-24-dnve_xa3jaa",
+        "2025-09-05-dop5ok5d8kh",
+        "2025-11-28-drmxbvsd_8r",
+        "2026-01-12-dtcjtakj5kr",
+        "2026-01-14-dtgnjxbkl0p",
+        "2026-01-15-dtjfm9cdxio",
+        "2026-01-19-dtsf2p3j5jv",
+        "2026-01-22-dt0lxsndy1l",
+        "2026-02-10-dukje6td_mz",
+        "2026-03-22-dwmd6f4j8ih",
+        "2026-08-31-dcuhasbgznm",
+        "2026-03-29-dwdt3n3dz7d"
+      ]
+    },
+    {
+      "name": "輯四　此刻即是前方",
+      "note": "學著接住自己，把日子一點一點過好。",
+      "works": [
+        "2021-10-15-cvcpfg_vr6y",
+        "2023-05-09-csbihsjvgee",
+        "2023-12-08-c0l8uufvxgk",
+        "2024-01-27-c2obqflvjir",
+        "2025-02-28-dgnm7ypt2eb",
+        "2026-01-20-dtvb03ndyxg",
+        "2026-01-23-dt2ni1kj1qf",
+        "2026-01-26-duaqa9njypl",
+        "2026-01-28-dudok_ud2tv",
+        "2026-01-30-duiy3nsj3ao",
+        "2026-02-03-dusdumcd8ua",
+        "2026-04-19-dxtyt5kiayx",
+        "2026-07-06-dadb15zgxzz",
+        "2026-03-30-dwgmu3vd8a1",
+        "2024-10-11-da_92daviha"
+      ]
+    }
+  ]
 }

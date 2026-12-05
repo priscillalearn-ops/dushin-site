@@ -3,45 +3,92 @@ import Base from '../layouts/Base.astro';
 import { getWorks } from '../lib/works';
 import site from '../data/site.json';
 import book from '../data/book.json';
-const preview = (await getWorks()).filter((w) => w.data.inBook).slice(0, 3);
+const all = await getWorks();
+const byId = new Map(all.map((w) => [w.id, w]));
+const chapters = book.chapters.map((c) => ({ ...c, items: c.works.map((id) => byId.get(id)).filter(Boolean) }));
+const total = chapters.reduce((n, c) => n + c.items.length, 0);
+// 試讀：每輯第一首
+const preview = chapters.map((c) => ({ ch: c.name, w: c.items[0] })).filter((p) => p.w);
+const firstLines = (body = '', n = 6) => body.split('\n').map((l) => l.replace(/^\\/, '').trim()).filter(Boolean).slice(0, n);
 ---
 <Base title={`詩集《${book.title}》`} description={book.description}>
   <section class="wrap hero">
-    <div class="cover">
+    <div class="cover" aria-hidden="true">
       <span class="latin">Poetry Collection</span>
       <span class="vertical t">{book.title}</span>
-      <span>{site.author} 著</span>
+      <span class="by">{site.author}　著</span>
     </div>
     <div class="text">
-      <span class="kicker">{book.subtitle} ・ {book.status}</span>
-      <h1>{book.headline}</h1>
+      <span class="kicker">{book.subtitle}　・　{book.status}</span>
+      <h1>《{book.title}》</h1>
+      <p class="headline">{book.headline}</p>
       <p>{book.description}</p>
-      <h2>目次</h2>
-      <ol>{book.chapters.map((ch) => <li>{ch}</li>)}</ol>
+      <dl class="specs">
+        {book.specs.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}
+      </dl>
       {book.buyUrl
-        ? <a class="btn btn-dark" href={book.buyUrl} target="_blank" rel="noopener">預購 NT${book.price}</a>
-        : <span class="btn btn-dark" aria-disabled="true">預購即將開放 ・ NT${book.price}</span>}
+        ? <a class="btn btn-dark" href={book.buyUrl} target="_blank" rel="noopener">預購　NT${book.price}</a>
+        : <span class="btn btn-dark" aria-disabled="true">預購即將開放　・　定價 NT${book.price}</span>}
     </div>
   </section>
-  <section id="preview" class="wrap block">
-    <div class="section-head"><h2>試讀</h2><span class="meta">收錄於詩集的作品</span></div>
-    <ul class="list">
-      {preview.map((w) => <li><a href={`/works/${w.id}/`}>{w.data.title}</a>{w.data.excerpt && <p>{w.data.excerpt}</p>}</li>)}
-    </ul>
+
+  <section class="wrap block intro">
+    <div class="section-head"><h2>寫在前面</h2></div>
+    <p>{book.intro}</p>
+  </section>
+
+  <section class="wrap block">
+    <div class="section-head"><h2>試讀</h2><span class="meta">每一輯的第一首</span></div>
+    <div class="previews">
+      {preview.map((p) => (
+        <a class="pv" href={`/works/${p.w!.id}/`}>
+          <span class="meta">{p.ch}</span>
+          <h3>{p.w!.data.title}</h3>
+          <p>{firstLines(p.w!.body).map((l) => <>{l}<br /></>)}⋯⋯</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="wrap block" id="toc">
+    <div class="section-head"><h2>目次</h2><span class="meta">共 {total} 首</span></div>
+    <div class="toc">
+      {chapters.map((c) => (
+        <section>
+          <h3>{c.name}</h3>
+          <p class="note">{c.note}</p>
+          <ol>{c.items.map((w) => <li><a href={`/works/${w!.id}/`}>{w!.data.title}</a></li>)}</ol>
+        </section>
+      ))}
+    </div>
   </section>
 </Base>
 <style>
-  .hero { display: flex; flex-wrap: wrap; gap: 64px; padding-block: 64px; align-items: flex-start; }
-  .cover { flex: 0 1 320px; aspect-ratio: 3 / 4; background: var(--paper); border: 1px solid var(--ink); box-shadow: 0 18px 40px -24px rgba(42,40,38,.35); background: #fff; border-color: var(--rule); display: flex; flex-direction: column; justify-content: space-between; padding: 32px; margin: 0 auto; }
+  .hero { display: flex; flex-wrap: wrap; gap: 64px; padding-block: 64px 40px; align-items: flex-start; }
+  .cover { flex: 0 1 320px; aspect-ratio: 3 / 4; background: #fff; border: 1px solid var(--rule); box-shadow: 0 18px 40px -24px rgba(42,40,38,.35); display: flex; flex-direction: column; justify-content: space-between; padding: 32px; margin: 0 auto; }
   .latin { font-family: var(--latin); font-style: italic; color: var(--muted); }
-  .t { font-size: 32px; font-weight: 600; letter-spacing: .3em; align-self: flex-end; }
+  .t { font-size: 30px; font-weight: 600; letter-spacing: .3em; align-self: flex-end; }
+  .by { font-size: 14px; letter-spacing: .2em; color: var(--ink-2); }
   .text { flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
-  h1 { margin: 0; font-size: clamp(26px, 3.4vw, 36px); font-weight: 600; line-height: 1.5; letter-spacing: .08em; }
-  .text p { margin: 0; font-size: 18px; line-height: 2; color: var(--ink-2); }
-  .text h2 { margin: 16px 0 0; font-size: 20px; }
-  ol { margin: 0; padding-left: 1.4em; line-height: 2; font-size: 17px; }
-  .block { padding-block: 24px 32px; }
-  .list { list-style: none; padding: 0; margin: 0; }
-  .list li { padding: 24px 0; border-bottom: 1px solid var(--rule); font-size: 22px; font-weight: 600; }
-  .list p { margin: 8px 0 0; font-size: 16px; font-weight: 400; color: var(--ink-2); }
+  h1 { margin: 0; font-size: clamp(28px, 3.6vw, 38px); font-weight: 600; letter-spacing: .12em; }
+  .headline { font-size: 20px !important; color: var(--accent) !important; letter-spacing: .1em; }
+  .text p { margin: 0; font-size: 17px; line-height: 2; color: var(--ink-2); }
+  .specs { margin: 8px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; width: 100%; }
+  .specs div { display: flex; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
+  .specs dt { color: var(--muted); min-width: 3em; letter-spacing: .1em; }
+  .specs dd { margin: 0; }
+  .block { padding-block: 24px 40px; }
+  .intro p { max-width: 680px; font-size: 18px; line-height: 2.1; color: var(--ink-2); margin: 0; }
+  .previews { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .pv { display: block; background: #fff; border: 1px solid var(--rule); padding: 28px 24px; color: inherit; text-decoration: none; }
+  .pv:hover { border-color: var(--ink); }
+  .pv h3 { margin: 10px 0 14px; font-size: 19px; font-weight: 600; letter-spacing: .08em; }
+  .pv p { margin: 0; font-size: 15px; line-height: 2; color: var(--ink-2); }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 40px 64px; }
+  .toc h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: .1em; }
+  .note { margin: 0 0 12px; font-size: 14px; color: var(--muted); line-height: 1.8; }
+  ol { margin: 0; padding-left: 1.6em; line-height: 2.1; font-size: 16px; }
+  ol a { color: inherit; text-decoration: none; border-bottom: 1px solid transparent; }
+  ol a:hover { border-bottom-color: var(--ink); }
+  @media (max-width: 560px) { .specs { grid-template-columns: 1fr; } }
 </style>

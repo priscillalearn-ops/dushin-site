@@ -1,0 +1,9 @@
+# Cloudflare Pages 設定（讀者故事存在 D1 資料庫 dushin-submissions）
+name = "dushin-site"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-09-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dushin-submissions"
+database_id = "25f84b1e-2f9a-4f83-bfa0-b68e0d3a7dbe"

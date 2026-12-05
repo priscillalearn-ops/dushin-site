@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="收件匣" description="讀心的私人收件匣" noindex>
+  <section class="wrap ib">
+    <header class="head">
+      <h1>讀者的故事</h1>
+      <p class="meta" id="ib-count"></p>
+    </header>
+
+    <form id="ib-login" class="login">
+      <label for="ib-key">收件匣鑰匙</label>
+      <input id="ib-key" type="password" autocomplete="current-password" />
+      <button class="btn btn-dark" type="submit">打開</button>
+      <p class="meta" id="ib-err" role="alert"></p>
+    </form>
+
+    <div id="ib-main" hidden>
+      <div class="filters" role="tablist">
+        <button data-f="new" aria-selected="true">未讀</button>
+        <button data-f="read" aria-selected="false">已讀</button>
+        <button data-f="written" aria-selected="false">已寫成詩</button>
+        <button data-f="archived" aria-selected="false">封存</button>
+        <button data-f="all" aria-selected="false">全部</button>
+      </div>
+      <ol class="items" id="ib-items"></ol>
+      <p class="meta" id="ib-empty" hidden>這裡目前沒有故事。</p>
+    </div>
+  </section>
+
+  <script is:inline>
+    const $ = (id) => document.getElementById(id);
+    // 鑰匙可以放在網址 # 後面（不會送到伺服器），或手動輸入；之後記在這台裝置上
+    let key = location.hash.slice(1) || localStorage.getItem('dushin-inbox-key') || '';
+    if (location.hash) history.replaceState(null, '', location.pathname);
+    let items = [], filter = 'new';
+    const labels = { new: '未讀', read: '已讀', written: '已寫成詩', archived: '封存' };
+
+    async function api(method, body) {
+      const r = await fetch('/api/inbox', { method, headers: { 'x-inbox-key': key, 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+      const j = await r.json().catch(() => ({ ok: false, error: '連線失敗' }));
+      if (!j.ok) throw new Error(j.error || '失敗');
+      return j;
+    }
+    async function load() {
+      try {
+        items = (await api('GET')).items;
+        localStorage.setItem('dushin-inbox-key', key);
+        $('ib-login').hidden = true; $('ib-main').hidden = false; render();
+      } catch (e) { $('ib-err').textContent = e.message; localStorage.removeItem('dushin-inbox-key'); }
+    }
+    function el(tag, props, ...kids) { const e = Object.assign(document.createElement(tag), props || {}); e.append(...kids); return e; }
+    function render() {
+      const n = items.filter((i) => i.status === 'new').length;
+      $('ib-count').textContent = `共 ${items.length} 則，未讀 ${n} 則`;
+      const list = items.filter((i) => filter === 'all' || i.status === filter);
+      $('ib-empty').hidden = list.length > 0;
+      $('ib-items').replaceChildren(...list.map((i) => {
+        const when = new Date(i.created_at.replace(' ', 'T') + 'Z').toLocaleString('zh-TW', { dateStyle: 'medium', timeStyle: 'short' });
+        const btn = (text, fn, cls = 'btn') => { const b = el('button', { className: cls, textContent: text, type: 'button' }); b.addEventListener('click', fn); return b; };
+        const set = (status) => async () => { await api('POST', { id: i.id, status }); i.status = status; render(); };
+        const actions = el('div', { className: 'acts' },
+          ...Object.keys(labels).filter((s) => s !== i.status && s !== 'new').map((s) => btn(labels[s], set(s))),
+          btn('刪除', async () => { if (confirm('確定刪除這則故事？刪除後無法復原。')) { await api('POST', { id: i.id, remove: true }); items = items.filter((x) => x !== i); render(); } }, 'btn danger'));
+        const li = el('li', { className: 'item' },
+          el('div', { className: 'meta top' }, `#${i.id}　${when}　${i.pen_name || '（未署名）'}　・　${i.category === 'public' ? '可公開寫成的詩' : '只想說給你聽'}${i.contact ? '　・　通知：' + i.contact : ''}　・　${labels[i.status]}`),
+          el('p', { className: 'body', textContent: i.body }), actions);
+        if (i.status === 'new') li.addEventListener('click', set('read'), { once: true });
+        return li;
+      }));
+    }
+    document.querySelectorAll('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      filter = b.dataset.f; document.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-selected', String(x === b))); render();
+    }));
+    $('ib-login').addEventListener('submit', (e) => { e.preventDefault(); key = $('ib-key').value.trim(); $('ib-err').textContent = ''; load(); });
+    if (key) load();
+  </script>
+</Base>
+<style is:global>
+  .ib { max-width: 760px; padding-block: 48px 32px; }
+  .ib .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--rule); padding-bottom: 16px; margin-bottom: 24px; }
+  .ib h1 { margin: 0; font-size: 24px; font-weight: 600; letter-spacing: .2em; }
+  .ib .login { display: flex; flex-direction: column; gap: 12px; max-width: 320px; }
+  .ib input { border: 1px solid var(--rule); background: #fff; font: inherit; padding: 12px 14px; }
+  .ib button.btn { font: inherit; cursor: pointer; background: transparent; color: var(--ink); }
+  .ib button.btn-dark { background: var(--ink); color: var(--paper); }
+  .ib .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .ib .filters button { background: none; border: 1px solid var(--rule); padding: 8px 14px; min-height: 40px; font: inherit; font-size: 14px; cursor: pointer; color: var(--muted); }
+  .ib .filters button[aria-selected='true'] { border-color: var(--ink); color: var(--ink); }
+  .ib .items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 16px; }
+  .ib .item { background: #fff; border: 1px solid var(--rule); padding: 20px; }
+  .ib .top { font-size: 13px; line-height: 1.8; }
+  .ib .body { white-space: pre-wrap; font-size: 16px; line-height: 2; margin: 12px 0 16px; }
+  .ib .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ib .acts .btn { min-height: 36px; padding: 0 14px; font-size: 13px; }
+  .ib .danger { color: #87473B !important; border-color: #D9C3BD !important; }
+  .ib [hidden] { display: none !important; }
+</style>
