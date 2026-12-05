@@ -50,14 +50,14 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
 
     <!-- 填空 -->
     <section class="game" id="g-fill" role="tabpanel" aria-labelledby="t-fill" hidden>
-      <p class="hint">每題挖掉兩個字，選出原本的那兩個字。一局十題。</p>
+      <p class="hint">每句詩挖掉兩個字，選你心裡的那兩個字，再看看原句怎麼寫。沒有對錯。</p>
       <p class="meta" id="fill-progress"></p>
       <p class="q" id="fill-q" aria-live="polite"></p>
       <div class="opts" id="fill-opts"></div>
       <p class="meta" id="fill-msg" aria-live="polite"></p>
       <div class="row">
-        <button class="btn" id="fill-next" hidden>下一題</button>
-        <button class="btn btn-dark" id="fill-restart" hidden>再玩一局</button>
+        <button class="btn" id="fill-next" hidden>下一句</button>
+        <button class="btn btn-dark" id="fill-restart" hidden>再讀十句</button>
       </div>
     </section>
 
@@ -132,9 +132,9 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
     // 2. 填空
     const PUNCT = /[\s　，、。！？；：「」『』《》（）()…⋯—\-]/;
     const fill = {
-      started: false, i: 0, score: 0, qs: [],
+      started: false, i: 0, qs: [],
       start() {
-        this.started = true; this.i = 0; this.score = 0;
+        this.started = true; this.i = 0;
         const ok = data.lines.filter((l) => l.t.length >= 6 && !PUNCT.test(l.t));
         this.qs = shuffle(ok).slice(0, 10);
         $('fill-restart').hidden = true; this.show();
@@ -142,7 +142,7 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
       show() {
         const q = this.qs[this.i], t = q.t, pos = 1 + Math.floor(Math.random() * (t.length - 3));
         q.ans = t.slice(pos, pos + 2); q.pos = pos;
-        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 題　得分 ${this.score}`;
+        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 句`;
         $('fill-q').innerHTML = '';
         $('fill-q').append(t.slice(0, pos), Object.assign(document.createElement('span'), { className: 'blank', textContent: '＿＿' }), t.slice(pos + 2));
         const pool = new Set([q.ans]);
@@ -155,15 +155,14 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
       },
       answer(btn, s) {
         const q = this.qs[this.i], right = s === q.ans;
-        if (right) this.score++;
-        document.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('right'); });
-        if (!right) btn.classList.add('wrong');
+                document.querySelectorAll('.opt').forEach((b) => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('right'); });
+        if (!right) btn.classList.add('mine');
         $('fill-q').querySelector('.blank').textContent = q.ans;
         const a = document.createElement('a'); a.href = '/works/' + q.id + '/'; a.textContent = '〈' + q.title + '〉';
-        $('fill-msg').replaceChildren(right ? '答對了。出自 ' : '原本是「' + q.ans + '」。出自 ', a);
-        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 題　得分 ${this.score}`;
+        $('fill-msg').replaceChildren(right ? '和原句一樣。出自 ' : '你寫下「' + s + '」，原句是「' + q.ans + '」。出自 ', a);
+        $('fill-progress').textContent = `第 ${this.i + 1} / ${this.qs.length} 句`;
         if (this.i < this.qs.length - 1) $('fill-next').hidden = false;
-        else { $('fill-restart').hidden = false; $('fill-msg').append(`　這局答對 ${this.score} 題。`); }
+        else { $('fill-restart').hidden = false; $('fill-msg').append('　十句讀完了。'); }
       },
     };
     $('fill-next').addEventListener('click', () => { fill.i++; fill.show(); });
@@ -217,8 +216,8 @@ const data = { lines, tiles: [...new Set(tiles)], author: site.author, name: sit
   .opts { display: grid; grid-template-columns: repeat(2, minmax(120px, 1fr)); gap: 12px; }
   .opt, .tile { min-height: 44px; padding: 0 20px; background: #fff; border: 1px solid var(--rule); font: inherit; font-size: 17px; letter-spacing: .15em; cursor: pointer; color: var(--ink); }
   .opt:hover:not(:disabled), .tile:hover { border-color: var(--ink); }
-  .opt.right { border-color: #4F6B52; color: #3E5A41; }
-  .opt.wrong { border-color: #9A5A4E; color: #87473B; text-decoration: line-through; }
+  .opt.right { border-color: var(--accent); color: var(--accent); }
+  .opt.mine { border-color: var(--ink); color: var(--ink); }
   .poembox { width: 100%; min-height: 200px; background: #fff; border: 1px solid var(--rule); padding: 40px 24px; font-size: 20px; line-height: 2.1; letter-spacing: .15em; }
   .poembox p { margin: 0; }
   .placeholder { color: var(--muted); font-size: 15px; }
