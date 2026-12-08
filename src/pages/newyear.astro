@@ -27,30 +27,12 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
       <h2 id="today-h">今日詩籤</h2>
       <p class="hint" id="draw-hint">想著一件心事，然後抽一支。一天一支。</p>
 
-      <div class="modes" id="modes" role="tablist" aria-label="選擇抽法（預覽比較用）">
-        <button data-mode="heart" aria-selected="true">讀心・按住</button>
-        <button data-mode="letter" aria-selected="false">信封</button>
-        <button data-mode="book" aria-selected="false">翻書</button>
-      </div>
       <div class="stage" id="stage">
         <div class="m" data-m="heart">
           <button class="press" id="press" aria-label="按住，抽今日詩籤">
             <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" /><circle class="prog" id="prog" cx="60" cy="60" r="54" /></svg>
             <span class="press-t" id="press-t">按住<br />讓它讀你的心</span>
           </button>
-        </div>
-        <div class="m" data-m="letter" hidden>
-          <button class="env" id="env" aria-label="拆開今天的信">
-            <span class="env-back"></span><span class="env-paper"><span>今日詩籤</span></span><span class="env-front"><span>給今天的你</span></span><span class="env-flap"></span>
-          </button>
-          <p class="meta">點一下，拆開今天的信</p>
-        </div>
-        <div class="m" data-m="book" hidden>
-          <button class="book" id="book" aria-label="翻開詩集">
-            <span class="pg"></span><span class="pg"></span><span class="pg"></span><span class="pg"></span><span class="pg"></span>
-            <span class="cover"><span class="ct">讀<br />心</span><span class="cs">今日詩籤</span></span>
-          </button>
-          <p class="meta">點一下，隨手翻開一頁</p>
         </div>
       </div>
 
@@ -66,7 +48,6 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
       </article>
       <div class="row" id="after" hidden>
         <button class="btn" id="save">存成圖片</button>
-        <button class="btn" id="reset" title="只在預覽版出現">換個抽法再試（預覽用）</button>
       </div>
       <p class="meta" id="tomorrow" hidden>今天的籤抽好了。明天再來抽一支。</p>
     </section>
@@ -98,7 +79,6 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
     // 抽籤：每人每天一支，存在這台裝置
     const KEY = 'dushin-ny-slip';
     const saved = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
-    let mode = 'heart';
     function show(s, date, how) {
       $('s-no').textContent = `第${s.noCn}籤`;
       $('s-rank').textContent = s.rank;
@@ -113,7 +93,7 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
       $('s-meaning').textContent = s.meaning;
       $('s-good').textContent = s.good;
       $('s-date').textContent = date.replaceAll('-', '.') + '　今日詩籤';
-      $('stage').hidden = true; $('modes').hidden = true; $('draw-hint').hidden = true;
+      $('stage').hidden = true; $('draw-hint').hidden = true;
       const slip = $('slip'); slip.hidden = false; slip.classList.remove('rise', 'inked');
       void slip.offsetWidth;
       if (how === 'ink') { slip.classList.add('inked'); slip.style.setProperty('--ink-end', (0.25 + k * 0.09 + 0.6) + 's'); }
@@ -133,13 +113,6 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
       return s;
     }
 
-    // 切換抽法（預覽比較用）
-    document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => {
-      mode = b.dataset.mode;
-      document.querySelectorAll('[data-mode]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-      document.querySelectorAll('.stage .m').forEach((m) => (m.hidden = m.dataset.m !== mode));
-    }));
-
     // 1. 讀心：按住 1.6 秒，圓圈慢慢畫滿
     const C = 2 * Math.PI * 54, HOLD = 1600; let t0 = 0, raf = 0;
     $('prog').style.strokeDasharray = C; $('prog').style.strokeDashoffset = C;
@@ -157,12 +130,6 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
     $('press').addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) start(e); });
     $('press').addEventListener('keyup', stop);
 
-    // 2. 信封
-    $('env').addEventListener('click', () => { if ($('env').classList.contains('open')) return; $('env').classList.add('open'); setTimeout(() => show(pickToday(), today(), 'rise'), 1500); });
-    // 3. 翻書
-    $('book').addEventListener('click', () => { if ($('book').classList.contains('open')) return; $('book').classList.add('open'); setTimeout(() => show(pickToday(), today(), 'rise'), 1700); });
-
-    $('reset').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
 
     // 存成圖片
     $('save').addEventListener('click', async () => {
@@ -244,9 +211,6 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
   .mini .s-lines { font-size: 17px; max-height: 240px; }
   .mini h3 { font-size: 18px; }
   .mini p.m, .mini p.g { margin: 0; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
-  .modes { display: flex; justify-content: center; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
-  .modes button { background: none; border: 1px solid var(--rule); padding: 6px 14px; min-height: 36px; font: inherit; font-size: 13px; letter-spacing: .15em; color: var(--muted); cursor: pointer; }
-  .modes button[aria-selected='true'] { border-color: var(--ink); color: var(--ink); }
   .stage { min-height: 320px; display: flex; justify-content: center; }
   .stage .m { display: flex; flex-direction: column; align-items: center; gap: 18px; }
   /* 讀心：按住 */
@@ -264,25 +228,5 @@ const data = slips.map((s) => ({ ...s, noCn: cn(s.no) }));
   .inked header, .inked h3 { animation-delay: .05s; }
   .inked dl, .inked footer { animation-delay: var(--ink-end, 2s); }
   @keyframes fadein { to { opacity: 1; } }
-  /* 信封 */
-  .env { position: relative; width: 260px; height: 170px; margin-top: 110px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 800px; }
-  .env > span { position: absolute; left: 0; right: 0; }
-  .env-back { top: 0; bottom: 0; background: #EDE6DA; border: 1px solid #DCD2C2; }
-  .env-paper { left: 16px !important; right: 16px !important; top: 12px; height: 150px; background: #fff; border: 1px solid var(--rule); display: flex; justify-content: center; padding-top: 16px; font-size: 13px; letter-spacing: .3em; color: var(--accent); transition: transform .7s cubic-bezier(.2,.8,.2,1) .5s; }
-  .env-front { top: 0; bottom: 0; background: #F5F0E8; border: 1px solid #DCD2C2; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 26px; font-size: 16px; letter-spacing: .3em; color: var(--ink-2); z-index: 2; }
-  .env-flap { top: 0; height: 100px; background: #EAE2D4; clip-path: polygon(0 0, 100% 0, 50% 88%); transform-origin: top; transition: transform .5s ease; z-index: 3; }
-  .env.open .env-flap { transform: rotateX(180deg); z-index: 0; }
-  .env.open .env-paper { transform: translateY(-120px); }
-  /* 翻書 */
-  .book { position: relative; width: 190px; height: 260px; border: 0; padding: 0; background: none; cursor: pointer; perspective: 1200px; margin-top: 20px; }
-  .book .pg, .book .cover { position: absolute; inset: 0; transform-origin: left center; transition: transform .7s cubic-bezier(.4,.1,.2,1); backface-visibility: visible; }
-  .book .pg { background: #fff; border: 1px solid var(--rule); background-image: repeating-linear-gradient(90deg, transparent 0 22px, rgba(42,40,38,.05) 22px 23px); background-size: 100% 70%; background-position: center; background-repeat: no-repeat; }
-  .book .cover { background: #fff; border: 1px solid var(--ink); box-shadow: 0 18px 40px -24px rgba(42,40,38,.4); display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 22px; }
-  .book .ct { font-size: 26px; line-height: 1.6; font-weight: 700; }
-  .book .cs { align-self: flex-start; font-size: 12px; letter-spacing: .3em; color: var(--accent); }
-  .book.open .cover { transform: rotateY(-165deg); }
-  .book.open .cover > span { opacity: 0; transition: opacity .15s; }
-  .book.open .pg { transform: rotateY(-160deg); }
-  .book.open .pg:nth-child(5) { transition-delay: .25s } .book.open .pg:nth-child(4) { transition-delay: .4s } .book.open .pg:nth-child(3) { transition-delay: .55s } .book.open .pg:nth-child(2) { transition-delay: .7s } .book.open .pg:nth-child(1) { transition-delay: .85s; transform: rotateY(-150deg); }
-  @media (prefers-reduced-motion: reduce) { .rise, .inked .ink, .inked header, .inked h3, .inked dl, .inked footer { animation: none; opacity: 1; filter: none; } .env *, .book * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .rise, .inked .ink, .inked header, .inked h3, .inked dl, .inked footer { animation: none; opacity: 1; filter: none; } }
 </style>
