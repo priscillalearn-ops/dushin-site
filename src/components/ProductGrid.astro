@@ -10,7 +10,9 @@ const list = limit ? products.slice(0, limit) : products;
       <h3>{p.name}</h3>
       {p.note && <p class="meta">{p.note}</p>}
       <span class="price">NT${p.price}</span>
-      {p.url && <a class="btn" href={p.url} target="_blank" rel="noopener">前往購買</a>}
+      {p.links && p.links.length
+        ? <div class="buy">{p.links.map((l) => <a class="btn" href={l.url} target="_blank" rel="noopener">{l.label}</a>)}</div>
+        : p.url && <a class="btn" href={p.url} target="_blank" rel="noopener">前往購買</a>}
     </div>
   ))}
 </div>
@@ -20,5 +22,6 @@ const list = limit ? products.slice(0, limit) : products;
   .item img, .ph { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--paper-2); display: flex; align-items: center; justify-content: center; }
   h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: .08em; }
   p { margin: 0; }
+  .buy { display: flex; flex-wrap: wrap; gap: 8px; }
   .price { font-family: var(--sans); font-size: 15px; color: var(--ink-2); }
 </style>

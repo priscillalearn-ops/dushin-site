@@ -128,3 +128,10 @@ content:
       - { name: image, label: 商品照片, type: image }
       - { name: url, label: 購買連結（Pinkoi 等）, type: string }
       - { name: note, label: 說明, type: string }
+      - name: links
+        label: 購買按鈕（可多個）
+        type: object
+        list: true
+        fields:
+          - { name: label, label: 按鈕文字, type: string }
+          - { name: url, label: 連結, type: string }
