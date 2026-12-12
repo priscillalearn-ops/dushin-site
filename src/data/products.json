@@ -3,33 +3,51 @@
     "name": "詩籤卡組・三十籤",
     "price": "380",
     "image": "/images/shop/shiqian-1-540.jpg",
-    "url": "https://www.pinkoi.com/store/readyourheart",
+    "url": "https://www.pinkoi.com/product/VHH9zZ4T",
     "note": "【預購】12/24 前出貨｜30 張詩籤＋使用說明，70×120mm 晶質象牙紙，腰封包裝",
     "links": [
-      { "label": "Pinkoi 預購", "url": "https://www.pinkoi.com/store/readyourheart" },
-      { "label": "IG 私訊預購", "url": "https://ig.me/m/priscilla_learn_" }
+      {
+        "label": "Pinkoi 預購",
+        "url": "https://www.pinkoi.com/product/VHH9zZ4T"
+      },
+      {
+        "label": "IG 私訊預購",
+        "url": "https://ig.me/m/priscilla_learn_"
+      }
     ]
   },
   {
     "name": "詩句明信片・六款一組",
     "price": "220",
     "image": "/images/shop/postcard-1-540.jpg",
-    "url": "https://www.pinkoi.com/store/readyourheart",
+    "url": "https://www.pinkoi.com/product/r6YG48ku",
     "note": "【預購】12/24 前出貨｜單張 NT$45｜背面 QR code 掃描閱讀全詩",
     "links": [
-      { "label": "Pinkoi 預購", "url": "https://www.pinkoi.com/store/readyourheart" },
-      { "label": "IG 私訊預購", "url": "https://ig.me/m/priscilla_learn_" }
+      {
+        "label": "Pinkoi 預購",
+        "url": "https://www.pinkoi.com/product/r6YG48ku"
+      },
+      {
+        "label": "IG 私訊預購",
+        "url": "https://ig.me/m/priscilla_learn_"
+      }
     ]
   },
   {
     "name": "詩籤卡組＋明信片組合",
     "price": "520",
     "image": "/images/shop/combo-540.jpg",
-    "url": "https://www.pinkoi.com/store/readyourheart",
+    "url": "https://www.pinkoi.com/product/iQbUfLL2",
     "note": "【預購】12/24 前出貨｜交換禮物剛好",
     "links": [
-      { "label": "Pinkoi 預購", "url": "https://www.pinkoi.com/store/readyourheart" },
-      { "label": "IG 私訊預購", "url": "https://ig.me/m/priscilla_learn_" }
+      {
+        "label": "Pinkoi 預購",
+        "url": "https://www.pinkoi.com/product/iQbUfLL2"
+      },
+      {
+        "label": "IG 私訊預購",
+        "url": "https://ig.me/m/priscilla_learn_"
+      }
     ]
   }
 ]
