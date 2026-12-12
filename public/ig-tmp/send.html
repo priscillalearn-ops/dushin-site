@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>send</title>
+<p id="s">sending…</p>
+<script>
+(async()=>{
+  const files=[];
+  for(let i=1;i<=6;i++){const r=await fetch(`./${i}.jpg`);files.push({name:`newyear-${i}.jpg`,buf:await r.arrayBuffer()});}
+  window.opener.postMessage({kind:'dushin-ig',files},'https://www.instagram.com',files.map(f=>f.buf));
+  document.getElementById('s').textContent='sent '+files.length;
+  setTimeout(()=>window.close(),800);
+})().catch(e=>document.getElementById('s').textContent='error '+e);
+</script>
