@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>send</title>
+<p id="s">sending…</p>
+<script>
+(async()=>{
+  const list=[['reel.mp4','video/mp4'],['cover.jpg','image/jpeg']];const files=[];
+  for(const [n,t] of list){const r=await fetch('./'+n);files.push({name:n,type:t,buf:await r.arrayBuffer()});}
+  window.opener.postMessage({kind:'dushin-ig2',files},'*',files.map(f=>f.buf));
+  document.getElementById('s').textContent='sent';setTimeout(()=>window.close(),800);
+})().catch(e=>document.getElementById('s').textContent='error '+e);
+</script>
